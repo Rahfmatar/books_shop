@@ -1,0 +1,31 @@
+{
+  "app_name": "مكتبتي",
+  "common": {
+    "change_language": "English",
+    "confirm": "تأكيد",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "loading": "جاري التحميل...",
+    "error": "حدث خطأ ما"
+  },
+  "cart": {
+    "title": "سلة الاستعارة",
+    "empty": "سلة الاستعارة فارغة",
+    "return_date": "موعد الإرجاع",
+    "select_date": "اختر موعد الإرجاع",
+    "location": "العنوان / الموقع",
+    "payment_info": "معلومات الدفع",
+    "submit_request": "تأكيد طلب الاستعارة"
+  },
+  "orders": {
+    "title": "طلباتي",
+    "archive": "الأرشيف",
+    "status_preparing": "قيد التحضير",
+    "status_shipped": "تم الإرسال",
+    "status_received": "مستلمة"
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "empty": "لا توجد إشعارات حالياً"
+  }
+}

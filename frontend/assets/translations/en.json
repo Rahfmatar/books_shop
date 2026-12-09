@@ -1,0 +1,31 @@
+{
+  "app_name": "My Library",
+  "common": {
+    "change_language": "العربية",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "save": "Save",
+    "loading": "Loading...",
+    "error": "Something went wrong"
+  },
+  "cart": {
+    "title": "Borrowing Cart",
+    "empty": "Your borrowing cart is empty",
+    "return_date": "Return Date",
+    "select_date": "Select return date",
+    "location": "Location / Address",
+    "payment_info": "Payment Information",
+    "submit_request": "Submit Borrowing Request"
+  },
+  "orders": {
+    "title": "My Orders",
+    "archive": "Archive",
+    "status_preparing": "Preparing",
+    "status_shipped": "Shipped",
+    "status_received": "Received"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "No notifications yet"
+  }
+}
