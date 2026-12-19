@@ -11,11 +11,16 @@
   "cart": {
     "title": "Borrowing Cart",
     "empty": "Your borrowing cart is empty",
+    "empty_subtitle": "Browse the library and add books you want to borrow",
+    "days": "days",
+    "total_books": "Total Books",
     "return_date": "Return Date",
     "select_date": "Select return date",
     "location": "Location / Address",
     "payment_info": "Payment Information",
-    "submit_request": "Submit Borrowing Request"
+    "submit_request": "Submit Borrowing Request",
+    "borrow_success": "Borrowing request sent successfully!",
+    "remove_item": "Book removed from cart"
   },
   "orders": {
     "title": "My Orders",
