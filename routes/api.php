@@ -1,12 +1,31 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\bookController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
+
+//signing in & signing up & signing out
 Route::post('/register',[AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout']) -> middleware('auth:sanctum');
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
+
+
+//showing books and searching for borrower 
+Route::get('/books',[bookController::class, 'index']);
+Route::get('/books/search',[bookController::class, 'search']);
+
+
+//showing books and searching and controlling for admin dashboard
+Route::middleware(['auth:sanctum', 'is_admin'])->prefix('admin')->group(function () {
+    Route::get('/books', [bookController::class, 'adminIndex']);//book list for admin
+    Route::get('/books/search', [bookController::class, 'adminSearch']);//search for admin
+    Route::post('/books', [bookController::class, 'store']);//adding book for admin
+    Route::put('/books/{id}', [bookController::class, 'update']);//editting book for admin
+    Route::delete('/books/{id}', [bookController::class, 'destroy']);//deleting book for admin
+});
+
