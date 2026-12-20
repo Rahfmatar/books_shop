@@ -8,6 +8,12 @@
     "loading": "جاري التحميل...",
     "error": "حدث خطأ ما"
   },
+  "nav": {
+  "home": "الرئيسية",
+  "orders": "طلباتي",
+  "notifications": "الإشعارات",
+  "settings": "الإعدادات"
+  },
   "cart": {
     "title": "سلة الاستعارة",
     "empty": "سلة الاستعارة فارغة",
@@ -27,10 +33,30 @@
     "archive": "الأرشيف",
     "status_preparing": "قيد التحضير",
     "status_shipped": "تم الإرسال",
-    "status_received": "مستلمة"
+    "status_received": "مستلمة",
+    "filter_all":"الكل ",
+    "filter_present":"الحالية ",
+    "filter_previous":"السابقة ",
+    "order_number": "طلب رقم",
+    "books_count": "عدد الكتب",
+    "view_details": "عرض التفاصيل",
+    "order_details": "تفاصيل الطلب",
+    "delivery_location": "مكان الاستلام",
+    "payment_method": "طريقة الدفع",
+    "payment_status": "حالة الدفع",
+    "paid": "مدفوع",
+    "unpaid": "غير مدفوع",
+    "borrowed_books": "الكتب المستعارة",
+    "confirm_receipt": "تأكيد الاستلام",
+    "cancel_order": "إلغاء الطلب",
+    "empty_orders": "لا توجد طلبات حالياً"
   },
   "notifications": {
     "title": "الإشعارات",
-    "empty": "لا توجد إشعارات حالياً"
+    "read_all":"تحديد الكل كمقروء",
+    "empty_title": "لا توجد إشعارات حالياً",
+    "empty_subtitle":"سنخبرك هنا بمجرد وصول أي تحديث حول طلباتك أو مواعيد الإرجاع",
+    "refresh":"تحديث الصفحة"
   }
+  
 }

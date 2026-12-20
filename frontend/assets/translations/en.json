@@ -8,6 +8,12 @@
     "loading": "Loading...",
     "error": "Something went wrong"
   },
+  "nav": {
+  "home": "Home",
+  "orders": "Orders",
+  "notifications": "Notifications",
+  "settings": "Settings"
+  },
   "cart": {
     "title": "Borrowing Cart",
     "empty": "Your borrowing cart is empty",
@@ -27,10 +33,29 @@
     "archive": "Archive",
     "status_preparing": "Preparing",
     "status_shipped": "Shipped",
-    "status_received": "Received"
+    "status_received": "Received",
+    "filter_all":"all ",
+    "filter_present":"current ",
+    "filter_previous":"previous ",
+    "order_number": "Order #",
+    "books_count": "Books",
+    "view_details": "View Details",
+    "order_details": "Order Details",
+    "delivery_location": "Delivery Location",
+    "payment_method": "Payment Method",
+    "payment_status": "Payment Status",
+    "paid": "Paid",
+    "unpaid": "Unpaid",
+    "borrowed_books": "Borrowed Books",
+    "confirm_receipt": "Confirm Receipt",
+    "cancel_order": "Cancel Order",
+    "empty_orders": "No orders yet"
   },
   "notifications": {
     "title": "Notifications",
-    "empty": "No notifications yet"
+    "read_all":"Mark all as read",
+    "empty_title": "No notifications yet",
+    "empty_subtitle": "We'll notify you here as soon as there's any update on your orders or return dates.",
+    "refresh": "Refresh"
   }
 }

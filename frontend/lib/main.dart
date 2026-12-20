@@ -1,8 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:frontend/core/widgets/language_toggle_button.dart';
 
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/main_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -31,7 +33,7 @@ class LibraryApp extends StatelessWidget {
       supportedLocales: context.supportedLocales,
       locale: context.locale,
       theme: AppTheme.lightTheme,
-      home: const SetupTestScreen(),
+      home: MainScreen(),
     );
   }
 }
@@ -42,7 +44,11 @@ class SetupTestScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('app_name'.tr())),
+      appBar: AppBar(
+        // title: Text('app_name'.tr()),
+        title: Text(context.tr('app_name')),
+        actions: const [LanguageToggleButton()],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -72,15 +78,15 @@ class SetupTestScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 20),
-            ElevatedButton(
-              onPressed: () {
-                final nextLocale = context.locale.languageCode == 'ar'
-                    ? const Locale('en')
-                    : const Locale('ar');
-                context.setLocale(nextLocale);
-              },
-              child: Text('common.change_language'.tr()),
-            ),
+            // ElevatedButton(
+            //   onPressed: () {
+            //     final nextLocale = context.locale.languageCode == 'ar'
+            //         ? const Locale('en')
+            //         : const Locale('ar');
+            //     context.setLocale(nextLocale);
+            //   },
+            //   child: Text('common.change_language'.tr()),
+            // ),
           ],
         ),
       ),
