@@ -1,31 +1,55 @@
 {
-  "app_name": "مكتبتي",
-  "common": {
-    "change_language": "English",
-    "confirm": "تأكيد",
-    "cancel": "إلغاء",
-    "save": "حفظ",
-    "loading": "جاري التحميل...",
-    "error": "حدث خطأ ما"
-  },
-  "cart": {
-    "title": "سلة الاستعارة",
-    "empty": "سلة الاستعارة فارغة",
-    "return_date": "موعد الإرجاع",
-    "select_date": "اختر موعد الإرجاع",
-    "location": "العنوان / الموقع",
-    "payment_info": "معلومات الدفع",
-    "submit_request": "تأكيد طلب الاستعارة"
-  },
-  "orders": {
-    "title": "طلباتي",
-    "archive": "الأرشيف",
-    "status_preparing": "قيد التحضير",
-    "status_shipped": "تم الإرسال",
-    "status_received": "مستلمة"
-  },
-  "notifications": {
-    "title": "الإشعارات",
-    "empty": "لا توجد إشعارات حالياً"
-  }
+    "app_name": "BORA",
+    "common": {
+        "change_language": "English",
+        "confirm": "تأكيد",
+        "cancel": "إلغاء",
+        "save": "حفظ",
+        "loading": "جاري التحميل...",
+        "error": "حدث خطأ ما"
+    },
+    "cart": {
+        "title": "سلة الاستعارة",
+        "empty": "سلة الاستعارة فارغة",
+        "return_date": "موعد الإرجاع",
+        "select_date": "اختر موعد الإرجاع",
+        "location": "العنوان / الموقع",
+        "payment_info": "معلومات الدفع",
+        "submit_request": "تأكيد طلب الاستعارة"
+    },
+    "orders": {
+        "title": "طلباتي",
+        "archive": "الأرشيف",
+        "status_preparing": "قيد التحضير",
+        "status_shipped": "تم الإرسال",
+        "status_received": "مستلمة"
+    },
+    "notifications": {
+        "title": "الإشعارات",
+        "empty": "لا توجد إشعارات حالياً"
+    },
+    "auth": {
+        "splash_title": "مكتبة الكتب",
+        "splash_description": "مكتبتك بين يديك... استعر واقرأ بكل سهولة",
+        "checking_account": "جاري التحقق من الحساب...",
+        "footer": "جامعة دمشق — تطبيق استعارة الكتب",
+
+        "login_title": "تسجيل الدخول",
+        "login_welcome": "أهلاً بك مجدداً في BORA",
+        "phone": "رقم الموبايل",
+        "password": "كلمة المرور",
+        "forgot_password": "نسيت كلمة المرور؟",
+        "login_button": "تسجيل الدخول",
+        "no_account": "ليس لديك حساب؟",
+        "create_account": "إنشاء حساب جديد",
+
+        "register_description": "سجل الآن برقم الموبايل للبدء في استعارة الكتب",
+        "register_title": "إنشاء حساب",
+        "full_name": "الاسم الكامل",
+        "name_hint": "أدخل اسمك الثلاثي",
+
+        "confirm_password": "تأكيد كلمة المرور",
+        "register_button": "إنشاء حساب",
+        "have_account": "لديك حساب بالفعل؟"
+    }
 }

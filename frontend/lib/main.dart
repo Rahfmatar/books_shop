@@ -1,5 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:frontend/features/auth/screens/login_screen.dart';
+import 'package:frontend/features/auth/screens/splash_screen.dart';
 
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
@@ -26,12 +28,12 @@ class LibraryApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'app_name'.tr(),
+      title: 'BORA',
       localizationsDelegates: context.localizationDelegates,
       supportedLocales: context.supportedLocales,
       locale: context.locale,
       theme: AppTheme.lightTheme,
-      home: const SetupTestScreen(),
+      home: const SplashScreen(),
     );
   }
 }

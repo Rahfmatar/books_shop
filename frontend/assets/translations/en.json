@@ -1,31 +1,55 @@
 {
-  "app_name": "My Library",
-  "common": {
-    "change_language": "العربية",
-    "confirm": "Confirm",
-    "cancel": "Cancel",
-    "save": "Save",
-    "loading": "Loading...",
-    "error": "Something went wrong"
-  },
-  "cart": {
-    "title": "Borrowing Cart",
-    "empty": "Your borrowing cart is empty",
-    "return_date": "Return Date",
-    "select_date": "Select return date",
-    "location": "Location / Address",
-    "payment_info": "Payment Information",
-    "submit_request": "Submit Borrowing Request"
-  },
-  "orders": {
-    "title": "My Orders",
-    "archive": "Archive",
-    "status_preparing": "Preparing",
-    "status_shipped": "Shipped",
-    "status_received": "Received"
-  },
-  "notifications": {
-    "title": "Notifications",
-    "empty": "No notifications yet"
-  }
+    "app_name": "My Library",
+    "common": {
+        "change_language": "العربية",
+        "confirm": "Confirm",
+        "cancel": "Cancel",
+        "save": "Save",
+        "loading": "Loading...",
+        "error": "Something went wrong"
+    },
+    "cart": {
+        "title": "Borrowing Cart",
+        "empty": "Your borrowing cart is empty",
+        "return_date": "Return Date",
+        "select_date": "Select return date",
+        "location": "Location / Address",
+        "payment_info": "Payment Information",
+        "submit_request": "Submit Borrowing Request"
+    },
+    "orders": {
+        "title": "My Orders",
+        "archive": "Archive",
+        "status_preparing": "Preparing",
+        "status_shipped": "Shipped",
+        "status_received": "Received"
+    },
+    "notifications": {
+        "title": "Notifications",
+        "empty": "No notifications yet"
+    },
+    "auth": {
+        "splash_title": "Book Library",
+        "splash_description": "Your library at your fingertips... Borrow and read with ease",
+        "checking_account": "Checking account...",
+        "footer": "Damascus University — Book Borrowing App",
+
+        "login_title": "Login",
+        "login_welcome": "Welcome back to BORA",
+        "phone": "Mobile Number",
+        "password": "Password",
+        "forgot_password": "Forgot Password?",
+        "login_button": "Login",
+        "no_account": "Don't have an account?",
+        "create_account": "Create a new account",
+
+        "register_description": "Register now with your mobile number to start borrowing books",
+        "register_title": "Create Account",
+        "full_name": "Full Name",
+        "name_hint": "Enter your full name",
+
+        "confirm_password": "Confirm Password",
+        "register_button": "Create Account",
+        "have_account": "Already have an account?"
+    }
 }
