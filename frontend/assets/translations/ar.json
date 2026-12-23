@@ -42,14 +42,29 @@
         "login_button": "تسجيل الدخول",
         "no_account": "ليس لديك حساب؟",
         "create_account": "إنشاء حساب جديد",
+        "no_phone_no_password": "يرجى أدخال رقم الهاتف و كلمة المرور",
+        "no_phone": "يرجى أدخال رقم الهاتف ",
+        "phone_too_long": "يجب ألا يتجاوز رقم الهاتف 20 رقماً",
+        "no_password": "يرجى أدخال كلمة المرور ",
+        "password_min_length": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل",
+        "successful_login": "تم تسجيل الدخول بنجاح",
 
         "register_description": "سجل الآن برقم الموبايل للبدء في استعارة الكتب",
         "register_title": "إنشاء حساب",
         "full_name": "الاسم الكامل",
+        "name_too_long": "يجب ألا يتجاوز الاسم 100 حرف",
         "name_hint": "أدخل اسمك الثلاثي",
 
         "confirm_password": "تأكيد كلمة المرور",
         "register_button": "إنشاء حساب",
-        "have_account": "لديك حساب بالفعل؟"
+        "have_account": "لديك حساب بالفعل؟",
+        "no_input": "يرجى ملء جميع الحقول",
+        "no_full_name": "يرجى إدخال الاسم الكامل",
+        "no_confirm_password": "يرجى تأكيد كلمة المرور",
+        "same_password": "كلمتا المرور غير متطابقتين",
+        "successful_created_account": "تم إنشاء الحساب بنجاح",
+
+        "register_error": "حدث خطأ أثناء إنشاء الحساب",
+        "login_error": "رقم الهاتف أو كلمة المرور غير صحيحة"
     }
 }

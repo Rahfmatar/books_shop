@@ -1,13 +1,48 @@
 import 'package:flutter/material.dart';
+import 'package:frontend/features/auth/repository/auth_storage.dart';
+import 'package:frontend/features/auth/screens/login_screen.dart';
 
 import '../../../core/theme/app_colors.dart';
 
 import 'package:easy_localization/easy_localization.dart';
 
-class SplashScreen extends StatelessWidget {
+// هاد لكلاس مسؤول عن عرض شاشة البداية بيطلع اول مايفتح التطبيق وبيتحقق من حالة تسجيل الدخول
+
+class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
-  // هاد لكلاس مسؤول عن عرض شاشة البداية بيطلع اول مايفتح التطبيق وبيتحقق من حالة تسجيل الدخول
+  @override
+  State<SplashScreen> createState() => _SplashScreenState();
+}
+
+class _SplashScreenState extends State<SplashScreen> {
+  @override
+  void initState() {
+    super.initState();
+    _checkLoginStatus();
+  }
+
+  Future<void> _checkLoginStatus() async {
+    final token = await AuthStorage().getToken();
+    if (token != null && token.isNotEmpty) {
+      if (!mounted) return;
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const LoginScreen()),
+
+        // ملاحظة هنا نضع homescreen
+      );
+    } else {
+      if (!mounted) return;
+
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const LoginScreen()),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
