@@ -4,7 +4,7 @@ class DioClient {
   static Dio getInstance() {
     return Dio(
       BaseOptions(
-        baseUrl: 'https://YOUR_BASE_URL',
+        baseUrl: 'https://unsaid-cattle-survival.ngrok-free.dev/api',
         connectTimeout: const Duration(seconds: 15),
         receiveTimeout: const Duration(seconds: 15),
         headers: {

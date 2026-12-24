@@ -64,6 +64,15 @@
         "same_password": "The two passwords do not same",
         "successful_created_account": "Successful created account",
 
+        "unknown_error": "An unexpected error occurred. Please try again.",
+        "phone_already_used": "This phone number is already registered",
+
+        "timeout": "Connection timed out, please try again",
+        "no_internet": "Cannot reach the server, check your connection",
+        "server_error": "Server error",
+        "invalid_name": "Invalid name",
+        "invalid_password": "Invalid password",
+
         "register_error": "An error occurred while creating the account",
         "login_error": "Incorrect phone number or password"
     }
