@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\bookController;
+use App\Http\Controllers\Api\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -28,5 +29,10 @@ Route::middleware(['auth:sanctum', 'is_admin'])->prefix('admin')->group(function
     Route::post('/books', [bookController::class, 'store']);//adding book for admin
     Route::put('/books/{id}', [bookController::class, 'update']);//editting book for admin
     Route::delete('/books/{id}', [bookController::class, 'destroy']);//deleting book for admin
+});
+
+Route::middleware('auth:sanctum')->group(function(){
+    Route::get('/profileInfo',[ProfileController::class, 'showProfile']);
+    Route::put('/profile',[ProfileController::class, 'updateProfile']);
 });
 
