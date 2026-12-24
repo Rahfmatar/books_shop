@@ -16,8 +16,9 @@ Route::get('/user', function (Request $request) {
 
 
 //showing books and searching for borrower 
-Route::get('/books',[bookController::class, 'index']);
-Route::get('/books/search',[bookController::class, 'search']);
+Route::get('/books',[bookController::class, 'index']); //sowing books
+Route::get('/books/search',[bookController::class, 'search']); //searching a book
+Route::get('/details/{id}',[bookController::class, 'showDetails'])->whereNumber('id');
 
 
 //showing books and searching and controlling for admin dashboard

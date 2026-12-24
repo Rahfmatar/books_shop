@@ -103,7 +103,8 @@ class bookController extends Controller
     }
 
     //searching for books or categories for borrower
-    public function search(Request $request){
+    public function search(Request $request)
+    {
 
         $query = Book::with('category')
             ->where('stock_quantity', '>', 0);
@@ -139,5 +140,29 @@ class bookController extends Controller
         }
 
         return response()->json($query->get());
+    }
+
+    public function showDetails($id)
+    {
+        $book = Book::with('category')->find($id);
+
+        if (!$book) {
+            return response()->json([
+                'status' => false,
+                'message' => 'the book is not found',
+            ], 404);
+        }
+
+        return response()->json([
+            'status' => true,
+            'data' => [
+                'title' => $book->title,
+                'category' => $book->category?->name ?? $book->category,
+                'description' => $book->description,
+                'author' => $book->author,
+                'price' => $book->price,
+                'quantity' => $book->stock_quantity,
+            ],
+        ], 200);
     }
 }

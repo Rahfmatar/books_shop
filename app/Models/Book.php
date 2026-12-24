@@ -13,7 +13,7 @@ class Book extends Model
         'title',
         'author',
         'description',
-        'pride',
+        'price',
         'stock_quantity',
     ];
 
