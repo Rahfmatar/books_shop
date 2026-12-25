@@ -1,9 +1,10 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:frontend/features/my_orders/pages/my_order_page.dart';
-import 'package:frontend/features/notifications/pages/notification_page.dart';
+// import 'package:frontend/features/notifications/pages/notification_page.dart';
+import 'package:frontend/features/profile/pages/ProfilePage.dart';
 
-import 'language_toggle_button.dart';
+// import 'language_toggle_button.dart';
 
 class MainScreen extends StatefulWidget {
   const new({super.key});
@@ -16,21 +17,16 @@ class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
   final List<Widget> _pages = const [
     Center(child: Text('الصفحة الرئيسية')),
+    Center(child: Text(' المفضلة')),
     const MyOrderPage(),
-    NotificationPage(),
-    Center(child: Text('صفحة الإعدادات')),
+    // NotificationPage(),
+    const Profilepage(),
   ];
   @override
   Widget build(BuildContext context) {
     final primaryColor = Theme.of(context).colorScheme.primary;
 
     return Scaffold(
-      appBar: (_currentIndex == 1 || _currentIndex == 2)
-          ? null
-          : AppBar(
-              title: Text(context.tr('app_name')),
-              actions: const [LanguageToggleButton()],
-            ),
       body: _pages[_currentIndex],
 
       bottomNavigationBar: Container(
@@ -65,19 +61,19 @@ class _MainScreenState extends State<MainScreen> {
               label: 'nav.home'.tr(),
             ),
             BottomNavigationBarItem(
-              icon: const Icon(Icons.receipt_long_outlined),
-              activeIcon: const Icon(Icons.receipt_long_rounded),
+              icon: const Icon(Icons.favorite_border_outlined),
+              activeIcon: const Icon(Icons.favorite),
+              label: 'nav.favourite'.tr(),
+            ),
+            BottomNavigationBarItem(
+              icon: const Icon(Icons.receipt_outlined),
+              activeIcon: const Icon(Icons.receipt_long),
               label: 'nav.orders'.tr(),
             ),
             BottomNavigationBarItem(
-              icon: const Icon(Icons.notifications_outlined),
-              activeIcon: const Icon(Icons.notifications_rounded),
-              label: 'nav.notifications'.tr(),
-            ),
-            BottomNavigationBarItem(
-              icon: const Icon(Icons.settings_outlined),
-              activeIcon: const Icon(Icons.settings_rounded),
-              label: 'nav.settings'.tr(),
+              icon: const Icon(Icons.person_outlined),
+              activeIcon: const Icon(Icons.person),
+              label: 'nav.profile'.tr(),
             ),
           ],
         ),

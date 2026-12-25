@@ -1,5 +1,5 @@
 {
-  "app_name": "My Library",
+  "app_name": "BORA",
   "common": {
     "change_language": "العربية",
     "confirm": "Confirm",
@@ -10,9 +10,9 @@
   },
   "nav": {
   "home": "Home",
-  "orders": "Orders",
-  "notifications": "Notifications",
-  "settings": "Settings"
+  "favourite": "favourite",
+  "orders": "my order",
+  "profile": "profile"
   },
   "cart": {
     "title": "Borrowing Cart",
@@ -57,5 +57,21 @@
     "empty_title": "No notifications yet",
     "empty_subtitle": "We'll notify you here as soon as there's any update on your orders or return dates.",
     "refresh": "Refresh"
-  }
+  },
+  "profile":{
+    "title": "my profile",
+    "phone":"phone",
+    "address":"address",
+    "payment":"payment information",
+    "language":"language",
+    "dark_mode":"dark mode",
+    "about":"about",
+    "logout":"Logout",
+    "edit":"edit"
+  },
+  "about": {
+    "subtitle": "Book Library",
+    "description": "Your library at your fingertips...\nBorrow and read with ease",
+    "footer": "Damascus University — Book Borrowing App"
+}
 }

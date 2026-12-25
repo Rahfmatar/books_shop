@@ -19,7 +19,7 @@ class _NotificationPageState extends State<NotificationPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(context.tr('notifications.title')),
-        actions: const [LanguageToggleButton()],
+        // actions: const [LanguageToggleButton()],
       ),
       body: notifications.isEmpty
           ? Center(

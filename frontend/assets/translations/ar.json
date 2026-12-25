@@ -1,5 +1,5 @@
 {
-  "app_name": "مكتبتي",
+  "app_name": "BORA",
   "common": {
     "change_language": "English",
     "confirm": "تأكيد",
@@ -10,9 +10,9 @@
   },
   "nav": {
   "home": "الرئيسية",
+  "favourite": "المفضلة",
   "orders": "طلباتي",
-  "notifications": "الإشعارات",
-  "settings": "الإعدادات"
+  "profile": "حسابي"
   },
   "cart": {
     "title": "سلة الاستعارة",
@@ -57,6 +57,22 @@
     "empty_title": "لا توجد إشعارات حالياً",
     "empty_subtitle":"سنخبرك هنا بمجرد وصول أي تحديث حول طلباتك أو مواعيد الإرجاع",
     "refresh":"تحديث الصفحة"
+  },
+  "profile":{
+    "title": "حسابي",
+    "phone":"الهاتف",
+    "address":"العنوان",
+    "payment":"معلومات الدفع",
+    "language":"اللغة",
+    "dark_mode":"الوضع الداكن",
+    "about":"حول",
+    "logout":"تسجيل الخروج",
+    "edit":"تعديل"
+  },
+  "About":{
+    "subtitle": "مكتبة الكتب",
+    "description": "مكتبتك بين يديك... استعر واقرأ بكل سهولة",
+    "footer": "جامعة دمشق — تطبيق استعارة الكتب"
   }
   
 }

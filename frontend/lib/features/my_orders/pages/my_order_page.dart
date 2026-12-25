@@ -32,7 +32,7 @@ class _MyOrderPageState extends State<MyOrderPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text(context.tr('orders.title')),
-        actions: const [LanguageToggleButton()],
+        // actions: const [LanguageToggleButton()],
       ),
       body: Column(
         children: [
