@@ -3,13 +3,21 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\bookController;
 use App\Http\Controllers\Api\ProfileController;
+use App\Http\Controllers\TelegramWebhookController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 
-//signing in & signing up & signing out
+//signing in & signing up & signing out & OTP verification via telegram
 Route::post('/register',[AuthController::class, 'register']);
+Route::post('/verify-register-otp',[AuthController::class,'verifyRegisterOtp']);
 Route::post('/login', [AuthController::class, 'login']);
+Route::post('/forgot-password',[AuthController::class,'forgotPassword']);
+Route::post('/reset-password',[AuthController::class,'resetPassword']);
+Route::post('/resend-otp',[AuthController::class,'resendOtp']);
+
+Route::post('/telegram/webhook', [TelegramWebhookController::class, 'handle']);
+
 Route::post('/logout', [AuthController::class, 'logout']) -> middleware('auth:sanctum');
 Route::get('/user', function (Request $request) {
     return $request->user();

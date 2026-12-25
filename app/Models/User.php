@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use App\Models\OtpCode;
 
 class User extends Authenticatable
 {
@@ -24,7 +25,9 @@ class User extends Authenticatable
         'phone',
         'password',
         'location',
-        'payment_info'
+        'payment_info',
+        'telegram_chat_id',
+        'is_verified'
     ];
 
     /**
@@ -49,5 +52,9 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function otpCodes(){
+        return $this->hasMany(OtpCode::class);
     }
 }
