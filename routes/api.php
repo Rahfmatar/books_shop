@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\bookController;
 use App\Http\Controllers\Api\ProfileController;
+use App\Http\Controllers\categoryController;
 use App\Http\Controllers\TelegramWebhookController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -27,7 +28,8 @@ Route::get('/user', function (Request $request) {
 //showing books and searching for borrower 
 Route::get('/books',[bookController::class, 'index']); //sowing books
 Route::get('/books/search',[bookController::class, 'search']); //searching a book
-Route::get('/details/{id}',[bookController::class, 'showDetails'])->whereNumber('id');
+Route::get('/details/{id}',[bookController::class, 'showDetails'])->whereNumber('id');//showing details for a book 
+Route::get('/categories',[categoryController::class,'index']); //showing categories
 
 
 //showing books and searching and controlling for admin dashboard
@@ -37,6 +39,7 @@ Route::middleware(['auth:sanctum', 'is_admin'])->prefix('admin')->group(function
     Route::post('/books', [bookController::class, 'store']);//adding book for admin
     Route::put('/books/{id}', [bookController::class, 'update']);//editting book for admin
     Route::delete('/books/{id}', [bookController::class, 'destroy']);//deleting book for admin
+    Route::post('/add-category',[categoryController::class,'store']);//adding category
 });
 
 Route::middleware('auth:sanctum')->group(function(){
