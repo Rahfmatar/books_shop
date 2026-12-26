@@ -4,7 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import 'package:frontend/features/auth/cubit/auth_cubit.dart';
 import 'package:frontend/features/auth/repository/auth_storage.dart';
-import 'package:frontend/features/auth/screens/splash_screen.dart';
+import 'package:frontend/features/books/screens/home_screen.dart';
 
 // import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
@@ -45,7 +45,7 @@ class LibraryApp extends StatelessWidget {
       supportedLocales: context.supportedLocales,
       locale: context.locale,
       theme: AppTheme.lightTheme,
-      home: const SplashScreen(),
+      home: const HomeScreen(),
     );
   }
 }
