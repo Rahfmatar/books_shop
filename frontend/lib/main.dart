@@ -1,7 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:frontend/core/widgets/language_toggle_button.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
+import 'core/theme/theme_cubit.dart';
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/main_screen.dart';
@@ -26,14 +28,49 @@ class LibraryApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      title: 'app_name'.tr(),
-      localizationsDelegates: context.localizationDelegates,
-      supportedLocales: context.supportedLocales,
-      locale: context.locale,
-      theme: AppTheme.lightTheme,
-      home: MainScreen(),
+    return BlocProvider(
+      create: (context) => ThemeCubit(),
+      child: BlocBuilder<ThemeCubit, ThemeMode>(
+        builder: (context, themeMode) {
+          return MaterialApp(
+            debugShowCheckedModeBanner: false,
+            title: 'app_name'.tr(),
+            localizationsDelegates: context.localizationDelegates,
+            supportedLocales: context.supportedLocales,
+            locale: context.locale,
+            themeMode: themeMode,
+            theme: AppTheme.lightTheme,
+            darkTheme: ThemeData(
+              useMaterial3: true,
+              brightness: Brightness.dark,
+              primaryColor: const Color(0xFFB3471E),
+              colorScheme: ColorScheme.fromSeed(
+                seedColor: const Color(0xFFB3471E), // هي بتشيل النهدي نهائياً!
+                brightness: Brightness.dark,
+                primary: const Color(
+                  0xFFD46237,
+                ), // قرمزي أفتح شوي ليكون واضح عالغامق
+                surface: const Color(0xFF332F2C), // لون الكاردات
+              ),
+              scaffoldBackgroundColor: const Color(
+                0xFF262321,
+              ), // رمادي داكن دافي مو أسود
+              cardColor: const Color(0xFF332F2C), // كاردات أفتح بدرجة لتبرز
+              appBarTheme: const AppBarTheme(
+                backgroundColor: Color(0xFF2C2826), // أب بار متناسق مو أسود
+                foregroundColor: Colors.white,
+                elevation: 0,
+              ),
+              bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+                backgroundColor: Color(0xFF2C2826),
+                selectedItemColor: Color(0xFFD46237), // قرمزي بدل النهدي
+                unselectedItemColor: Colors.grey,
+              ),
+            ),
+            home: MainScreen(),
+          );
+        },
+      ),
     );
   }
 }

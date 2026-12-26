@@ -1,7 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:frontend/core/theme/theme_cubit.dart';
 import 'package:frontend/core/widgets/language_toggle_button.dart';
 import 'package:frontend/features/profile/models/user_model.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class Profilepage extends StatefulWidget {
   const Profilepage({super.key});
@@ -19,12 +21,9 @@ UserModel user = UserModel(
 );
 
 class _ProfilepageState extends State<Profilepage> {
-  bool isDark = false;
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF9F6F2),
       appBar: AppBar(
         title: Text('nav.profile'.tr()),
         // actions: const [LanguageToggleButton()],
@@ -34,8 +33,8 @@ class _ProfilepageState extends State<Profilepage> {
         child: Column(
           children: [
             Card(
-              color: Colors.white,
-              surfaceTintColor: Colors.white,
+              color: Theme.of(context).cardColor,
+              surfaceTintColor: Colors.transparent,
               elevation: 1,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
@@ -135,8 +134,8 @@ class _ProfilepageState extends State<Profilepage> {
             ),
             const SizedBox(height: 16),
             Card(
-              color: Colors.white,
-              surfaceTintColor: Colors.white,
+              color: Theme.of(context).cardColor,
+              surfaceTintColor: Colors.transparent,
               elevation: 1,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
@@ -165,7 +164,7 @@ class _ProfilepageState extends State<Profilepage> {
                         vertical: 4,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xfff9f6f2),
+                        color: Theme.of(context).scaffoldBackgroundColor,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(color: Colors.grey.shade300),
                       ),
@@ -201,11 +200,11 @@ class _ProfilepageState extends State<Profilepage> {
                       color: Theme.of(context).primaryColor,
                     ),
                     title: Text("profile.dark_mode".tr()),
-                    value: isDark,
+                    // قراءة الحالة الحالية من الـ Cubit
+                    value: context.watch<ThemeCubit>().state == ThemeMode.dark,
                     onChanged: (val) {
-                      setState(() {
-                        isDark = val;
-                      });
+                      // إرسال الأمر للـ Cubit ليغيّر الثيم
+                      context.read<ThemeCubit>().toggleTheme(val);
                     },
                   ),
                   const Divider(height: 1),
@@ -223,8 +222,8 @@ class _ProfilepageState extends State<Profilepage> {
             ),
             const SizedBox(height: 16),
             Card(
-              color: Colors.white,
-              surfaceTintColor: Colors.white,
+              color: Theme.of(context).cardColor,
+              surfaceTintColor: Colors.transparent,
               elevation: 0,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),

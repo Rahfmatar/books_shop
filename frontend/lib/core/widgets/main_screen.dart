@@ -48,9 +48,6 @@ class _MainScreenState extends State<MainScreen> {
             });
           },
           type: BottomNavigationBarType.fixed,
-          backgroundColor: Colors.white,
-          selectedItemColor: primaryColor,
-          unselectedItemColor: Colors.grey[500],
           selectedFontSize: 12,
           unselectedFontSize: 12,
           elevation: 0,

@@ -18,6 +18,7 @@ class _MyOrderPageState extends State<MyOrderPage> {
   @override
   Widget build(BuildContext context) {
     final primaryColor = Theme.of(context).colorScheme.primary;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
 
     // تصفية الطلبات حسب الفلتر المختار
     final filteredOrders = mockOrders.where((order) {
@@ -42,18 +43,21 @@ class _MyOrderPageState extends State<MyOrderPage> {
             child: Row(
               children: [
                 _buildFilterButton(
+                  context: context,
                   index: 0,
                   label: context.tr('orders.filter_all'),
                   primaryColor: primaryColor,
                 ),
                 const SizedBox(width: 8),
                 _buildFilterButton(
+                  context: context,
                   index: 1,
                   label: context.tr('orders.filter_present'),
                   primaryColor: primaryColor,
                 ),
                 const SizedBox(width: 8),
                 _buildFilterButton(
+                  context: context,
                   index: 2,
                   label: context.tr('orders.filter_previous'),
                   primaryColor: primaryColor,
@@ -72,14 +76,14 @@ class _MyOrderPageState extends State<MyOrderPage> {
                         Icon(
                           Icons.receipt_long_outlined,
                           size: 64,
-                          color: Colors.grey[400],
+                          color: isDark ? Colors.grey[500] : Colors.grey[400],
                         ),
                         const SizedBox(height: 12),
                         Text(
                           context.tr('orders.status_preparing'),
                           style: TextStyle(
                             fontSize: 16,
-                            color: Colors.grey[600],
+                            color: isDark ? Colors.grey[400] : Colors.grey[600],
                           ),
                         ),
                       ],
@@ -101,11 +105,14 @@ class _MyOrderPageState extends State<MyOrderPage> {
 
   // زر الفلتر الواحد
   Widget _buildFilterButton({
+    required BuildContext context,
     required int index,
     required String label,
     required Color primaryColor,
   }) {
     final isSelected = _selectedFilter == index;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+
     return Expanded(
       child: TextButton(
         onPressed: () {
@@ -114,8 +121,12 @@ class _MyOrderPageState extends State<MyOrderPage> {
           });
         },
         style: TextButton.styleFrom(
-          backgroundColor: isSelected ? primaryColor : Colors.white,
-          foregroundColor: isSelected ? Colors.white : Colors.grey[700],
+          backgroundColor: isSelected
+              ? primaryColor
+              : Theme.of(context).cardColor,
+          foregroundColor: isSelected
+              ? Colors.white
+              : (isDark ? Colors.white70 : Colors.grey[700]),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
@@ -133,10 +144,14 @@ class _MyOrderPageState extends State<MyOrderPage> {
     Color primaryColor,
   ) {
     final statusColor = _getStatusColor(order.status);
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final secondaryTextColor = isDark ? Colors.grey[300] : Colors.grey[700];
+    final iconColor = isDark ? Colors.grey[400] : Colors.grey[600];
 
     return Card(
       margin: const EdgeInsets.only(bottom: 14),
-      color: Colors.white,
+      color: Theme.of(context).cardColor,
+      surfaceTintColor: Colors.transparent,
       elevation: 1.5,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: Padding(
@@ -180,11 +195,11 @@ class _MyOrderPageState extends State<MyOrderPage> {
             // التاريخ
             Row(
               children: [
-                Icon(Icons.calendar_today, size: 15, color: Colors.grey[600]),
+                Icon(Icons.calendar_today, size: 15, color: iconColor),
                 const SizedBox(width: 6),
                 Text(
                   order.createdAt,
-                  style: TextStyle(color: Colors.grey[700], fontSize: 13),
+                  style: TextStyle(color: secondaryTextColor, fontSize: 13),
                 ),
               ],
             ),
@@ -193,11 +208,11 @@ class _MyOrderPageState extends State<MyOrderPage> {
             // عدد الكتب
             Row(
               children: [
-                Icon(Icons.menu_book, size: 15, color: Colors.grey[600]),
+                Icon(Icons.menu_book, size: 15, color: iconColor),
                 const SizedBox(width: 6),
                 Text(
                   '${context.tr('orders.books_count')}: ${order.books.length}',
-                  style: TextStyle(color: Colors.grey[700], fontSize: 13),
+                  style: TextStyle(color: secondaryTextColor, fontSize: 13),
                 ),
               ],
             ),
@@ -206,16 +221,12 @@ class _MyOrderPageState extends State<MyOrderPage> {
             // مكان الاستلام
             Row(
               children: [
-                Icon(
-                  Icons.location_on_outlined,
-                  size: 16,
-                  color: Colors.grey[600],
-                ),
+                Icon(Icons.location_on_outlined, size: 16, color: iconColor),
                 const SizedBox(width: 6),
                 Expanded(
                   child: Text(
                     order.deliveryLocation,
-                    style: TextStyle(color: Colors.grey[700], fontSize: 13),
+                    style: TextStyle(color: secondaryTextColor, fontSize: 13),
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
@@ -253,6 +264,7 @@ class _MyOrderPageState extends State<MyOrderPage> {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
+      backgroundColor: Theme.of(context).cardColor,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
