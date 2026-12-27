@@ -1,5 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:frontend/features/books/cubit/home_cubit.dart';
+import 'package:frontend/features/books/cubit/home_state.dart';
+import 'package:frontend/features/books/screens/book_details_screen.dart';
 
 import '../../../core/theme/app_colors.dart';
 
@@ -19,6 +23,7 @@ class HomeScreen extends StatelessWidget {
               SizedBox(height: 5),
               _SearchSection(),
               _CategoriesSection(),
+              _BooksSection(),
             ],
           ),
         ),
@@ -54,7 +59,7 @@ class _HomeHeader extends StatelessWidget {
           const SizedBox(width: 10),
 
           // معلومات التطبيق والجامعة
-          const Expanded(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -67,7 +72,7 @@ class _HomeHeader extends StatelessWidget {
                   ),
                 ),
                 Text(
-                  'جامعة دمشق - كلية الهندسة المعلوماتية',
+                  context.tr('home.university'),
                   style: TextStyle(
                     color: AppColors.textSecondary,
                     fontSize: 10,
@@ -109,9 +114,9 @@ class _WelcomeSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'أهلاً بك، ميلاد السائغ👋',
-            style: TextStyle(
+          Text(
+            context.tr('home.welcome', namedArgs: {'name': 'Melad Alsaegh'}),
+            style: const TextStyle(
               color: AppColors.textPrimary,
               fontSize: 20,
               fontWeight: FontWeight.bold,
@@ -120,9 +125,12 @@ class _WelcomeSection extends StatelessWidget {
 
           const SizedBox(height: 6),
 
-          const Text(
-            'تصفح واستعر كتبك المفضلة اليوم',
-            style: TextStyle(color: AppColors.textSecondary, fontSize: 11),
+          Text(
+            context.tr('home.welcome_subtitle'),
+            style: const TextStyle(
+              color: AppColors.textSecondary,
+              fontSize: 11,
+            ),
           ),
         ],
       ),
@@ -130,8 +138,27 @@ class _WelcomeSection extends StatelessWidget {
   }
 }
 
-class _SearchSection extends StatelessWidget {
+class _SearchSection extends StatefulWidget {
   const _SearchSection();
+
+  @override
+  State<_SearchSection> createState() => _SearchSectionState();
+}
+
+class _SearchSectionState extends State<_SearchSection> {
+  final TextEditingController searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    searchController.dispose();
+    super.dispose();
+  }
+
+  void searchBooks() {
+    final query = searchController.text.trim();
+
+    context.read<HomeCubit>().search(title: query.isEmpty ? null : query);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -144,8 +171,11 @@ class _SearchSection extends StatelessWidget {
             child: SizedBox(
               height: 46,
               child: TextField(
+                controller: searchController,
+                textInputAction: TextInputAction.search,
+                onSubmitted: (_) => searchBooks(),
                 decoration: InputDecoration(
-                  hintText: 'home.search_hint'.tr(),
+                  hintText: context.tr('home.search_hint'),
                   isDense: true,
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 12,
@@ -171,7 +201,7 @@ class _SearchSection extends StatelessWidget {
             width: 46,
             height: 46,
             child: IconButton(
-              onPressed: () {},
+              onPressed: searchBooks,
               style: IconButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
@@ -179,7 +209,7 @@ class _SearchSection extends StatelessWidget {
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
-              icon: const Icon(Icons.tune_rounded),
+              icon: const Icon(Icons.search_rounded),
             ),
           ),
         ],
@@ -191,73 +221,202 @@ class _SearchSection extends StatelessWidget {
 class _CategoriesSection extends StatelessWidget {
   const _CategoriesSection();
 
-  static const List<String> categories = [
-    'الكل',
-    'علوم الحاسوب',
-    'هندسة البرمجيات',
-    'الروايات',
-    'التاريخ',
-    'الأدب والثقافة',
-  ];
+  @override
+  Widget build(BuildContext context) {
+    return BlocBuilder<HomeCubit, HomeState>(
+      builder: (context, state) {
+        return Padding(
+          padding: const EdgeInsetsDirectional.only(
+            top: 24,
+            start: 20,
+            end: 20,
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                context.tr('home.categories'),
+                style: const TextStyle(
+                  color: AppColors.textPrimary,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+
+              const SizedBox(height: 14),
+
+              SizedBox(
+                height: 42,
+                child: ListView.separated(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: state.categories.length + 1,
+                  separatorBuilder: (context, index) =>
+                      const SizedBox(width: 8),
+                  itemBuilder: (context, index) {
+                    // أول عنصر هو خيار عرض جميع الكتب
+                    final isAll = index == 0;
+
+                    final category = isAll ? null : state.categories[index - 1];
+
+                    final isSelected = isAll
+                        ? state.selectedCategoryId == null
+                        : state.selectedCategoryId == category!.id;
+
+                    return GestureDetector(
+                      onTap: () {
+                        context.read<HomeCubit>().selectCategory(category?.id);
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 18,
+                          vertical: 10,
+                        ),
+                        decoration: BoxDecoration(
+                          color: isSelected
+                              ? AppColors.primary
+                              : AppColors.cardBackground,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: isSelected
+                                ? AppColors.primary
+                                : AppColors.border,
+                          ),
+                        ),
+                        alignment: Alignment.center,
+                        child: Text(
+                          isAll ? context.tr('home.all') : category!.name,
+                          style: TextStyle(
+                            color: isSelected
+                                ? Colors.white
+                                : AppColors.textPrimary,
+                            fontSize: 12,
+                            fontWeight: isSelected
+                                ? FontWeight.bold
+                                : FontWeight.w500,
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _BooksSection extends StatelessWidget {
+  const _BooksSection();
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsetsDirectional.only(top: 24, start: 20, end: 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'التصنيفات',
-            style: TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 18,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
+    return BlocBuilder<HomeCubit, HomeState>(
+      builder: (context, state) {
+        if (state.status == HomeStatus.loading) {
+          return const Center(child: CircularProgressIndicator());
+        }
 
-          const SizedBox(height: 14),
+        if (state.status == HomeStatus.error) {
+          return Center(child: Text(context.tr('home.load_error')));
+        }
 
-          SizedBox(
-            height: 42,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemCount: categories.length,
-              separatorBuilder: (context, index) => const SizedBox(width: 8),
-              itemBuilder: (context, index) {
-                final isSelected = index == 0;
+        if (state.books.isEmpty) {
+          return Center(child: Text(context.tr('home.no_books')));
+        }
 
-                return Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 18,
-                    vertical: 10,
-                  ),
-                  decoration: BoxDecoration(
-                    color: isSelected
-                        ? AppColors.primary
-                        : AppColors.cardBackground,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: isSelected ? AppColors.primary : AppColors.border,
+        return Padding(
+          padding: const EdgeInsets.all(20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                context.tr('home.books'),
+                style: const TextStyle(
+                  color: AppColors.textPrimary,
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+
+              const SizedBox(height: 14),
+
+              GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: state.books.length,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 12,
+                  mainAxisSpacing: 12,
+                  childAspectRatio: 0.65,
+                ),
+                itemBuilder: (context, index) {
+                  final book = state.books[index];
+
+                  return Card(
+                    color: AppColors.cardBackground,
+                    elevation: 2,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
                     ),
-                  ),
-                  alignment: Alignment.center,
-                  child: Text(
-                    categories[index],
-                    style: TextStyle(
-                      color: isSelected ? Colors.white : AppColors.textPrimary,
-                      fontSize: 12,
-                      fontWeight: isSelected
-                          ? FontWeight.bold
-                          : FontWeight.w500,
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(12),
+                      onTap: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => BookDetailsScreen(bookId: book.id),
+                          ),
+                        );
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.all(10),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              book.title,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.textPrimary,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              book.author,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 12,
+                                color: AppColors.textSecondary,
+                              ),
+                            ),
+                            const Spacer(),
+                            Text(
+                              '${book.price} ${context.tr('home.currency')}',
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                                color: AppColors.primary,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
-                  ),
-                );
-              },
-            ),
+                  );
+                },
+              ),
+            ],
           ),
-        ],
-      ),
+        );
+      },
     );
   }
 }

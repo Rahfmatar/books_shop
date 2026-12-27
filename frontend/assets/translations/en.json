@@ -75,5 +75,18 @@
 
         "register_error": "An error occurred while creating the account",
         "login_error": "Incorrect phone number or password"
+    },
+
+    "home": {
+        "university": "Damascus University - Faculty of Information Technology Engineering",
+        "welcome": "Welcome, {name} 👋",
+        "welcome_subtitle": "Browse and borrow your favorite books today",
+        "search_hint": "Search for a book...",
+        "categories": "Categories",
+        "all": "All",
+        "books": "Books",
+        "load_error": "An error occurred while loading data",
+        "no_books": "No books available at the moment",
+        "currency": "SYP"
     }
 }

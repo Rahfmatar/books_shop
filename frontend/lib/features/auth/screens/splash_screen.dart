@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/features/auth/repository/auth_storage.dart';
 import 'package:frontend/features/auth/screens/login_screen.dart';
+import 'package:frontend/features/books/screens/home_screen.dart';
 
 import '../../../core/theme/app_colors.dart';
 
@@ -30,8 +31,6 @@ class _SplashScreenState extends State<SplashScreen> {
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => const LoginScreen()),
-
-        // ملاحظة هنا نضع homescreen
       );
     } else {
       if (!mounted) return;
