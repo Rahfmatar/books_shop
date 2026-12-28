@@ -8,15 +8,26 @@ class LanguageToggleButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final isArabic = context.locale.languageCode == 'ar';
 
-    return TextButton.icon(
-      onPressed: () async {
-        final nextLocale = isArabic ? const Locale('en') : const Locale('ar');
-        await context.setLocale(nextLocale);
-      },
-      icon: const Icon(Icons.language, size: 20),
-      label: Text(
-        isArabic ? 'EN' : 'عربي',
-        style: const TextStyle(fontWeight: FontWeight.bold),
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: TextButton.icon(
+        style: TextButton.styleFrom(
+          backgroundColor: Colors.white,
+          foregroundColor: Theme.of(context).colorScheme.primary,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadiusGeometry.circular(30),
+          ),
+        ),
+
+        onPressed: () async {
+          final nextLocale = isArabic ? const Locale('en') : const Locale('ar');
+          await context.setLocale(nextLocale);
+        },
+        icon: const Icon(Icons.language, size: 20),
+        label: Text(
+          isArabic ? 'EN' : 'عربي',
+          style: const TextStyle(fontWeight: FontWeight.bold),
+        ),
       ),
     );
   }
