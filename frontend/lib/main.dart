@@ -1,12 +1,22 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:frontend/core/widgets/language_toggle_button.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import 'package:frontend/features/auth/cubit/auth_cubit.dart';
+import 'package:frontend/features/auth/repository/auth_storage.dart';
+import 'package:frontend/features/auth/repository/auth_repository.dart';
+
+import 'package:frontend/features/books/cubit/home_cubit.dart';
+import 'package:frontend/features/books/repository/books_repository.dart';
+import 'package:frontend/features/books/screens/home_screen.dart';
+
+import 'package:frontend/core/network/dio_client.dart';
+
+import 'package:frontend/core/widgets/language_toggle_button.dart';
 
 import 'core/theme/theme_cubit.dart';
 import 'core/theme/app_colors.dart';
 import 'core/theme/app_theme.dart';
-import 'core/widgets/main_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -14,11 +24,40 @@ void main() async {
 
   runApp(
     EasyLocalization(
-      supportedLocales: const [Locale('ar'), Locale('en')],
+      supportedLocales: const [
+        Locale('ar'),
+        Locale('en'),
+      ],
       path: 'assets/translations',
       fallbackLocale: const Locale('ar'),
       startLocale: const Locale('ar'),
-      child: const LibraryApp(),
+      child: MultiRepositoryProvider(
+        providers: [
+          RepositoryProvider(
+            create: (_) => BooksRepository(
+              dio: DioClient.getInstance(),
+            ),
+          ),
+        ],
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider(
+              create: (_) => AuthCubit(
+                authRepository: AuthRepository(
+                  dio: DioClient.getInstance(),
+                ),
+                authStorage: AuthStorage(),
+              ),
+            ),
+            BlocProvider(
+              create: (context) => HomeCubit(
+                booksRepository: context.read<BooksRepository>(),
+              )..loadHomeData(),
+            ),
+          ],
+          child: const LibraryApp(),
+        ),
+      ),
     ),
   );
 }
@@ -34,40 +73,50 @@ class LibraryApp extends StatelessWidget {
         builder: (context, themeMode) {
           return MaterialApp(
             debugShowCheckedModeBanner: false,
-            title: 'app_name'.tr(),
-            localizationsDelegates: context.localizationDelegates,
+            title: 'BORA',
+
+            // Localization
+            localizationsDelegates:
+                context.localizationDelegates,
             supportedLocales: context.supportedLocales,
             locale: context.locale,
+
+            // Theme
             themeMode: themeMode,
             theme: AppTheme.lightTheme,
+
             darkTheme: ThemeData(
               useMaterial3: true,
               brightness: Brightness.dark,
               primaryColor: const Color(0xFFB3471E),
+
               colorScheme: ColorScheme.fromSeed(
-                seedColor: const Color(0xFFB3471E), // هي بتشيل النهدي نهائياً!
+                seedColor: const Color(0xFFB3471E),
                 brightness: Brightness.dark,
-                primary: const Color(
-                  0xFFD46237,
-                ), // قرمزي أفتح شوي ليكون واضح عالغامق
-                surface: const Color(0xFF332F2C), // لون الكاردات
+                primary: const Color(0xFFD46237),
+                surface: const Color(0xFF332F2C),
               ),
-              scaffoldBackgroundColor: const Color(
-                0xFF262321,
-              ), // رمادي داكن دافي مو أسود
-              cardColor: const Color(0xFF332F2C), // كاردات أفتح بدرجة لتبرز
+
+              scaffoldBackgroundColor:
+                  const Color(0xFF262321),
+
+              cardColor: const Color(0xFF332F2C),
+
               appBarTheme: const AppBarTheme(
-                backgroundColor: Color(0xFF2C2826), // أب بار متناسق مو أسود
+                backgroundColor: Color(0xFF2C2826),
                 foregroundColor: Colors.white,
                 elevation: 0,
               ),
-              bottomNavigationBarTheme: const BottomNavigationBarThemeData(
+
+              bottomNavigationBarTheme:
+                  const BottomNavigationBarThemeData(
                 backgroundColor: Color(0xFF2C2826),
-                selectedItemColor: Color(0xFFD46237), // قرمزي بدل النهدي
+                selectedItemColor: Color(0xFFD46237),
                 unselectedItemColor: Colors.grey,
               ),
             ),
-            home: MainScreen(),
+
+            home: const HomeScreen(),
           );
         },
       ),
@@ -82,9 +131,10 @@ class SetupTestScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        // title: Text('app_name'.tr()),
         title: Text(context.tr('app_name')),
-        actions: const [LanguageToggleButton()],
+        actions: const [
+          LanguageToggleButton(),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(20),
@@ -108,22 +158,15 @@ class SetupTestScreen extends StatelessWidget {
                     const SizedBox(height: 8),
                     Text(
                       'orders.status_preparing'.tr(),
-                      style: const TextStyle(color: AppColors.textSecondary),
+                      style: const TextStyle(
+                        color: AppColors.textSecondary,
+                      ),
                     ),
                   ],
                 ),
               ),
             ),
             const SizedBox(height: 20),
-            // ElevatedButton(
-            //   onPressed: () {
-            //     final nextLocale = context.locale.languageCode == 'ar'
-            //         ? const Locale('en')
-            //         : const Locale('ar');
-            //     context.setLocale(nextLocale);
-            //   },
-            //   child: Text('common.change_language'.tr()),
-            // ),
           ],
         ),
       ),

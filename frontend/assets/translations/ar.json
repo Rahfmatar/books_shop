@@ -9,16 +9,16 @@
     "error": "حدث خطأ ما"
   },
   "nav": {
-  "home": "الرئيسية",
-  "favourite": "المفضلة",
-  "orders": "طلباتي",
-  "profile": "حسابي"
+    "home": "الرئيسية",
+    "favourite": "المفضلة",
+    "orders": "طلباتي",
+    "profile": "حسابي"
   },
   "cart": {
     "title": "سلة الاستعارة",
     "empty": "سلة الاستعارة فارغة",
     "empty_subtitle": "تصفح المكتبة وأضف الكتب التي ترغب باستعارتها",
-    "days": "أيام" ,
+    "days": "أيام",
     "total_books": "إجمالي الكتب",
     "return_date": "موعد الإرجاع",
     "select_date": "اختر موعد الإرجاع",
@@ -26,7 +26,7 @@
     "payment_info": "معلومات الدفع",
     "submit_request": "تأكيد طلب الاستعارة",
     "borrow_success": "تم إرسال طلب الاستعارة بنجاح!",
-  "remove_item": "تم حذف الكتاب من السلة"
+    "remove_item": "تم حذف الكتاب من السلة"
   },
   "orders": {
     "title": "طلباتي",
@@ -34,9 +34,9 @@
     "status_preparing": "قيد التحضير",
     "status_shipped": "تم الإرسال",
     "status_received": "مستلمة",
-    "filter_all":"الكل ",
-    "filter_present":"الحالية ",
-    "filter_previous":"السابقة ",
+    "filter_all": "الكل",
+    "filter_present": "الحالية",
+    "filter_previous": "السابقة",
     "order_number": "طلب رقم",
     "books_count": "عدد الكتب",
     "view_details": "عرض التفاصيل",
@@ -53,26 +53,91 @@
   },
   "notifications": {
     "title": "الإشعارات",
-    "read_all":"تحديد الكل كمقروء",
+    "empty": "لا توجد إشعارات حالياً",
+    "read_all": "تحديد الكل كمقروء",
     "empty_title": "لا توجد إشعارات حالياً",
-    "empty_subtitle":"سنخبرك هنا بمجرد وصول أي تحديث حول طلباتك أو مواعيد الإرجاع",
-    "refresh":"تحديث الصفحة"
+    "empty_subtitle": "سنخبرك هنا بمجرد وصول أي تحديث حول طلباتك أو مواعيد الإرجاع",
+    "refresh": "تحديث الصفحة"
   },
-  "profile":{
+  "profile": {
     "title": "حسابي",
-    "phone":"الهاتف",
-    "address":"العنوان",
-    "payment":"معلومات الدفع",
-    "language":"اللغة",
-    "dark_mode":"الوضع الداكن",
-    "about":"حول",
-    "logout":"تسجيل الخروج",
-    "edit":"تعديل"
+    "phone": "الهاتف",
+    "address": "العنوان",
+    "payment": "معلومات الدفع",
+    "language": "اللغة",
+    "dark_mode": "الوضع الداكن",
+    "about": "حول",
+    "logout": "تسجيل الخروج",
+    "edit": "تعديل"
   },
-  "About":{
+  "About": {
     "subtitle": "مكتبة الكتب",
     "description": "مكتبتك بين يديك... استعر واقرأ بكل سهولة",
     "footer": "جامعة دمشق — تطبيق استعارة الكتب"
+  },
+  "auth": {
+    "splash_title": "مكتبة الكتب",
+    "splash_description": "مكتبتك بين يديك... استعر واقرأ بكل سهولة",
+    "checking_account": "جاري التحقق من الحساب...",
+    "footer": "جامعة دمشق — تطبيق استعارة الكتب",
+    "login_title": "تسجيل الدخول",
+    "login_welcome": "أهلاً بك مجدداً في BORA",
+    "phone": "رقم الموبايل",
+    "password": "كلمة المرور",
+    "forgot_password": "نسيت كلمة المرور؟",
+    "login_button": "تسجيل الدخول",
+    "no_account": "ليس لديك حساب؟",
+    "create_account": "إنشاء حساب جديد",
+    "no_phone_no_password": "يرجى إدخال رقم الهاتف و كلمة المرور",
+    "no_phone": "يرجى إدخال رقم الهاتف",
+    "phone_too_long": "يجب ألا يتجاوز رقم الهاتف 20 رقماً",
+    "no_password": "يرجى إدخال كلمة المرور",
+    "password_min_length": "يجب أن تتكون كلمة المرور من 6 أحرف على الأقل",
+    "successful_login": "تم تسجيل الدخول بنجاح",
+    "register_description": "سجل الآن برقم الموبايل للبدء في استعارة الكتب",
+    "register_title": "إنشاء حساب",
+    "full_name": "الاسم الكامل",
+    "name_too_long": "يجب ألا يتجاوز الاسم 100 حرف",
+    "name_hint": "أدخل اسمك الثلاثي",
+    "confirm_password": "تأكيد كلمة المرور",
+    "register_button": "إنشاء حساب",
+    "have_account": "لديك حساب بالفعل؟",
+    "no_input": "يرجى ملء جميع الحقول",
+    "no_full_name": "يرجى إدخال الاسم الكامل",
+    "no_confirm_password": "يرجى تأكيد كلمة المرور",
+    "same_password": "كلمتا المرور غير متطابقتين",
+    "successful_created_account": "تم إنشاء الحساب بنجاح",
+    "unknown_error": "حدث خطأ غير متوقع، حاول مرة أخرى",
+    "phone_already_used": "رقم الهاتف مستخدم مسبقاً",
+    "timeout": "انتهت مهلة الاتصال، حاول مجدداً",
+    "no_internet": "تعذر الاتصال بالخادم، تحقق من الشبكة",
+    "server_error": "حدث خطأ في الخادم",
+    "invalid_name": "الاسم غير صالح",
+    "invalid_password": "كلمة المرور غير صالحة",
+    "register_error": "حدث خطأ أثناء إنشاء الحساب",
+    "login_error": "رقم الهاتف أو كلمة المرور غير صحيحة"
+  },
+  "home": {
+    "university": "جامعة دمشق - كلية الهندسة المعلوماتية",
+    "welcome": "أهلاً بك، {name} 👋",
+    "welcome_subtitle": "تصفح واستعر كتبك المفضلة اليوم",
+    "search_hint": "ابحث عن كتاب...",
+    "categories": "التصنيفات",
+    "all": "الكل",
+    "books": "الكتب",
+    "load_error": "حدث خطأ أثناء تحميل البيانات",
+    "no_books": "لا توجد كتب متاحة حالياً",
+    "currency": "ل.س"
+  },
+  "book_details": {
+    "title": "تفاصيل الكتاب",
+    "load_error": "حدث خطأ أثناء تحميل تفاصيل الكتاب",
+    "category": "التصنيف",
+    "no_category": "غير محدد",
+    "description": "نبذة عن الكتاب",
+    "no_description": "لا يوجد وصف متاح لهذا الكتاب",
+    "price": "السعر",
+    "quantity": "الكمية المتوفرة",
+    "borrow": "استعارة الكتاب"
   }
-  
 }
