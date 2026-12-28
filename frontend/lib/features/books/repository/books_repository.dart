@@ -55,6 +55,7 @@ class BooksRepository {
         .toList();
   }
 
+  // جلب تفاصيل الكتاب
   Future<BookDetailsModel> getBookDetails(int id) async {
     final response = await dio.get('/details/$id');
 

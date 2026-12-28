@@ -88,5 +88,17 @@
         "load_error": "An error occurred while loading data",
         "no_books": "No books available at the moment",
         "currency": "SYP"
+    },
+
+    "book_details": {
+        "title": "Book Details",
+        "load_error": "An error occurred while loading book details",
+        "category": "Category",
+        "no_category": "Not specified",
+        "description": "About the Book",
+        "no_description": "No description available for this book",
+        "price": "Price",
+        "quantity": "Available Quantity",
+        "borrow": "Borrow Book"
     }
 }

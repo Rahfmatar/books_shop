@@ -13,9 +13,9 @@ class AuthStorage {
     return prefs.getString('token');
   }
 
-  // حذف Token عند تسجيل الخروج
-  Future<void> removeToken() async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove('token');
-  }
+  // // حذف Token عند تسجيل الخروج
+  // Future<void> removeToken() async {
+  //   final prefs = await SharedPreferences.getInstance();
+  //   await prefs.remove('token');
+  // }
 }
