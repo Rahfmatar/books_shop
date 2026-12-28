@@ -1,0 +1,77 @@
+{
+  "app_name": "BORA",
+  "common": {
+    "change_language": "العربية",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "save": "Save",
+    "loading": "Loading...",
+    "error": "Something went wrong"
+  },
+  "nav": {
+  "home": "Home",
+  "favourite": "favourite",
+  "orders": "my order",
+  "profile": "profile"
+  },
+  "cart": {
+    "title": "Borrowing Cart",
+    "empty": "Your borrowing cart is empty",
+    "empty_subtitle": "Browse the library and add books you want to borrow",
+    "days": "days",
+    "total_books": "Total Books",
+    "return_date": "Return Date",
+    "select_date": "Select return date",
+    "location": "Location / Address",
+    "payment_info": "Payment Information",
+    "submit_request": "Submit Borrowing Request",
+    "borrow_success": "Borrowing request sent successfully!",
+    "remove_item": "Book removed from cart"
+  },
+  "orders": {
+    "title": "My Orders",
+    "archive": "Archive",
+    "status_preparing": "Preparing",
+    "status_shipped": "Shipped",
+    "status_received": "Received",
+    "filter_all":"all ",
+    "filter_present":"current ",
+    "filter_previous":"previous ",
+    "order_number": "Order #",
+    "books_count": "Books",
+    "view_details": "View Details",
+    "order_details": "Order Details",
+    "delivery_location": "Delivery Location",
+    "payment_method": "Payment Method",
+    "payment_status": "Payment Status",
+    "paid": "Paid",
+    "unpaid": "Unpaid",
+    "borrowed_books": "Borrowed Books",
+    "confirm_receipt": "Confirm Receipt",
+    "cancel_order": "Cancel Order",
+    "empty_orders": "No orders yet"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "read_all":"Mark all as read",
+    "empty_title": "No notifications yet",
+    "empty_subtitle": "We'll notify you here as soon as there's any update on your orders or return dates.",
+    "refresh": "Refresh"
+  },
+  "profile":{
+    "title": "my profile",
+    "phone":"phone",
+    "address":"address",
+    "payment":"payment information",
+    "language":"language",
+    "dark_mode":"dark mode",
+    "about":"about",
+    "logout":"Logout",
+    "edit":"edit"
+  },
+  "about": {
+    "subtitle": "Book Library",
+    "description": "Your library at your fingertips...\nBorrow and read with ease",
+    "footer": "Damascus University — Book Borrowing App"
+}
+}

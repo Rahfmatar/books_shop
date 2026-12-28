@@ -1,0 +1,78 @@
+{
+  "app_name": "BORA",
+  "common": {
+    "change_language": "English",
+    "confirm": "تأكيد",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "loading": "جاري التحميل...",
+    "error": "حدث خطأ ما"
+  },
+  "nav": {
+  "home": "الرئيسية",
+  "favourite": "المفضلة",
+  "orders": "طلباتي",
+  "profile": "حسابي"
+  },
+  "cart": {
+    "title": "سلة الاستعارة",
+    "empty": "سلة الاستعارة فارغة",
+    "empty_subtitle": "تصفح المكتبة وأضف الكتب التي ترغب باستعارتها",
+    "days": "أيام" ,
+    "total_books": "إجمالي الكتب",
+    "return_date": "موعد الإرجاع",
+    "select_date": "اختر موعد الإرجاع",
+    "location": "العنوان / الموقع",
+    "payment_info": "معلومات الدفع",
+    "submit_request": "تأكيد طلب الاستعارة",
+    "borrow_success": "تم إرسال طلب الاستعارة بنجاح!",
+  "remove_item": "تم حذف الكتاب من السلة"
+  },
+  "orders": {
+    "title": "طلباتي",
+    "archive": "الأرشيف",
+    "status_preparing": "قيد التحضير",
+    "status_shipped": "تم الإرسال",
+    "status_received": "مستلمة",
+    "filter_all":"الكل ",
+    "filter_present":"الحالية ",
+    "filter_previous":"السابقة ",
+    "order_number": "طلب رقم",
+    "books_count": "عدد الكتب",
+    "view_details": "عرض التفاصيل",
+    "order_details": "تفاصيل الطلب",
+    "delivery_location": "مكان الاستلام",
+    "payment_method": "طريقة الدفع",
+    "payment_status": "حالة الدفع",
+    "paid": "مدفوع",
+    "unpaid": "غير مدفوع",
+    "borrowed_books": "الكتب المستعارة",
+    "confirm_receipt": "تأكيد الاستلام",
+    "cancel_order": "إلغاء الطلب",
+    "empty_orders": "لا توجد طلبات حالياً"
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "read_all":"تحديد الكل كمقروء",
+    "empty_title": "لا توجد إشعارات حالياً",
+    "empty_subtitle":"سنخبرك هنا بمجرد وصول أي تحديث حول طلباتك أو مواعيد الإرجاع",
+    "refresh":"تحديث الصفحة"
+  },
+  "profile":{
+    "title": "حسابي",
+    "phone":"الهاتف",
+    "address":"العنوان",
+    "payment":"معلومات الدفع",
+    "language":"اللغة",
+    "dark_mode":"الوضع الداكن",
+    "about":"حول",
+    "logout":"تسجيل الخروج",
+    "edit":"تعديل"
+  },
+  "About":{
+    "subtitle": "مكتبة الكتب",
+    "description": "مكتبتك بين يديك... استعر واقرأ بكل سهولة",
+    "footer": "جامعة دمشق — تطبيق استعارة الكتب"
+  }
+  
+}
