@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:frontend/features/books/screens/home_screen.dart';
 import 'package:frontend/features/my_orders/pages/my_order_page.dart';
 // import 'package:frontend/features/notifications/pages/notification_page.dart';
 import 'package:frontend/features/profile/pages/ProfilePage.dart';
@@ -16,7 +17,7 @@ class MainScreen extends StatefulWidget {
 class _MainScreenState extends State<MainScreen> {
   int _currentIndex = 0;
   final List<Widget> _pages = const [
-    Center(child: Text('الصفحة الرئيسية')),
+    const HomeScreen(),
     Center(child: Text(' المفضلة')),
     const MyOrderPage(),
     // NotificationPage(),
