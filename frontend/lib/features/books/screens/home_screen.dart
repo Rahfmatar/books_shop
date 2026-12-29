@@ -7,6 +7,8 @@ import 'package:frontend/features/books/cubit/home_cubit.dart';
 import 'package:frontend/features/books/cubit/home_state.dart';
 import 'package:frontend/features/books/screens/book_details_screen.dart';
 import 'package:frontend/features/notifications/pages/notification_page.dart';
+import 'package:frontend/features/profile/cubit/profile_cubit.dart';
+import 'package:frontend/features/profile/cubit/profile_state.dart';
 
 import '../../../core/theme/app_colors.dart';
 
@@ -103,14 +105,26 @@ class _HomeHeader extends StatelessWidget {
             ),
           ),
 
-          // الصورة الشخصية
           CircleAvatar(
             radius: 20,
-            backgroundColor: Theme.of(context).cardColor,
-            child: Icon(
-              Icons.person,
-              color: Theme.of(context).hintColor,
-              size: 24,
+            backgroundColor: Theme.of(context).primaryColor,
+            child: BlocBuilder<ProfileCubit, ProfileState>(
+              builder: (context, state) {
+                if (state is ProfileSuccess) {
+                  return Text(
+                    state.user.name.isNotEmpty
+                        ? state.user.name[0].toUpperCase()
+                        : '?',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 18,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  );
+                }
+
+                return const Icon(Icons.person, color: Colors.white);
+              },
             ),
           ),
         ],
@@ -129,13 +143,25 @@ class _WelcomeSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            context.tr('home.welcome', namedArgs: {'name': 'Melad Alsaegh'}),
-            style: const TextStyle(
-              color: AppColors.textPrimary,
-              fontSize: 20,
-              fontWeight: FontWeight.bold,
-            ),
+          // لتحديد اسم المستخدم وكتابته
+          BlocBuilder<ProfileCubit, ProfileState>(
+            builder: (context, state) {
+              if (state is ProfileSuccess) {
+                return Text(
+                  context.tr(
+                    'home.welcome',
+                    namedArgs: {'name': state.user.name},
+                  ),
+                  style: const TextStyle(
+                    color: AppColors.textPrimary,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
+                );
+              }
+
+              return const SizedBox();
+            },
           ),
 
           const SizedBox(height: 6),
