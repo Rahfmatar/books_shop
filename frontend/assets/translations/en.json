@@ -68,7 +68,18 @@
     "dark_mode": "Dark Mode",
     "about": "About",
     "logout": "Logout",
-    "edit": "Edit"
+    "edit": "Edit",
+    "load_error": "An error occurred, please try again",
+    "retry": "Retry",
+    "name": "Name",
+    "save": "Save Changes",
+    "name_required": "Please enter your name",
+    "phone_required": "Please enter your phone number",
+    "update_error": "Failed to update profile, please try again",
+    "no_payment_info": "No payment info saved yet",
+    "logout_confirm": "Are you sure you want to log out?",
+    "yes": "Yes",
+    "no": "No"
   },
   "about": {
     "subtitle": "Book Library",

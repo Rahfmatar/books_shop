@@ -2,60 +2,54 @@
 import 'dart:convert';
 
 class UserModel {
-  final int id;
   final String name;
   final String phone;
   final String? location;
   final String? paymentInfo;
-  final String role;
+  final String? createdAt;
   UserModel({
-    required this.id,
     required this.name,
     required this.phone,
     this.location,
     this.paymentInfo,
-    required this.role,
+    this.createdAt,
   });
 
   UserModel copyWith({
-    int? id,
     String? name,
     String? phone,
     String? location,
     String? paymentInfo,
-    String? role,
+    String? createdAt,
   }) {
     return UserModel(
-      id: id ?? this.id,
       name: name ?? this.name,
       phone: phone ?? this.phone,
       location: location ?? this.location,
       paymentInfo: paymentInfo ?? this.paymentInfo,
-      role: role ?? this.role,
+      createdAt: createdAt ?? this.createdAt,
     );
   }
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'id': id,
       'name': name,
       'phone': phone,
       'location': location,
       'paymentInfo': paymentInfo,
-      'role': role,
+      'createdAt': createdAt,
     };
   }
 
   factory UserModel.fromMap(Map<String, dynamic> map) {
     return UserModel(
-      id: map['id'] as int,
       name: map['name'] as String,
       phone: map['phone'] as String,
       location: map['location'] != null ? map['location'] as String : null,
-      paymentInfo: map['paymentInfo'] != null
+      paymentInfo: map['payment info'] != null
           ? map['paymentInfo'] as String
           : null,
-      role: map['role'] as String,
+      createdAt: map['created at'] != null ? map['createdAt'] as String : null,
     );
   }
 
@@ -66,28 +60,26 @@ class UserModel {
 
   @override
   String toString() {
-    return 'UserModel(id: $id, name: $name, phone: $phone, location: $location, paymentInfo: $paymentInfo, role: $role)';
+    return 'UserModel(name: $name, phone: $phone, location: $location, paymentInfo: $paymentInfo, createdAt: $createdAt)';
   }
 
   @override
   bool operator ==(covariant UserModel other) {
     if (identical(this, other)) return true;
 
-    return other.id == id &&
-        other.name == name &&
+    return other.name == name &&
         other.phone == phone &&
         other.location == location &&
         other.paymentInfo == paymentInfo &&
-        other.role == role;
+        other.createdAt == createdAt;
   }
 
   @override
   int get hashCode {
-    return id.hashCode ^
-        name.hashCode ^
+    return name.hashCode ^
         phone.hashCode ^
         location.hashCode ^
         paymentInfo.hashCode ^
-        role.hashCode;
+        createdAt.hashCode;
   }
 }

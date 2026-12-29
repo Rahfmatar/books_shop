@@ -10,6 +10,9 @@ import 'package:frontend/features/auth/screens/splash_screen.dart';
 import 'package:frontend/features/books/cubit/home_cubit.dart';
 import 'package:frontend/features/books/repository/books_repository.dart';
 
+import 'package:frontend/features/profile/cubit/profile_cubit.dart';
+import 'package:frontend/features/profile/services/profile_service.dart';
+
 import 'package:frontend/core/network/dio_client.dart';
 
 import 'core/theme/theme_cubit.dart';
@@ -24,7 +27,7 @@ void main() async {
       supportedLocales: const [Locale('ar'), Locale('en')],
       path: 'assets/translations',
       fallbackLocale: const Locale('ar'),
-      startLocale: const Locale('ar'),
+      // startLocale: const Locale('ar'),
       child: MultiRepositoryProvider(
         providers: [
           RepositoryProvider(
@@ -43,6 +46,9 @@ void main() async {
               create: (context) =>
                   HomeCubit(booksRepository: context.read<BooksRepository>())
                     ..loadHomeData(),
+            ),
+            BlocProvider(
+              create: (_) => ProfileCubit(ProfileService())..getProfile(),
             ),
           ],
           child: const LibraryApp(),
