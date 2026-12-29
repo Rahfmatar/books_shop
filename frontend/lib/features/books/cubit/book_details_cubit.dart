@@ -10,13 +10,17 @@ class BookDetailsCubit extends Cubit<BookDetailsState> {
     : super(const BookDetailsState());
 
   Future<void> loadBookDetails(int id) async {
-    emit(const BookDetailsState(status: BookDetailsStatus.loading));
+    if (isClosed) return;
+    emit(
+      const BookDetailsState(status: BookDetailsStatus.loading),
+    ); //[span_2](start_span)[span_2](end_span)
 
     try {
       final book = await booksRepository.getBookDetails(id);
-
+      if (isClosed) return;
       emit(BookDetailsState(status: BookDetailsStatus.success, book: book));
     } catch (e) {
+      if (isClosed) return;
       emit(
         BookDetailsState(
           status: BookDetailsStatus.error,

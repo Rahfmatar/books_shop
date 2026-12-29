@@ -6,6 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:frontend/features/books/cubit/home_cubit.dart';
 import 'package:frontend/features/books/cubit/home_state.dart';
 import 'package:frontend/features/books/screens/book_details_screen.dart';
+import 'package:frontend/features/notifications/pages/notification_page.dart';
 
 import '../../../core/theme/app_colors.dart';
 
@@ -87,7 +88,14 @@ class _HomeHeader extends StatelessWidget {
 
           // زر الإشعارات
           IconButton(
-            onPressed: () {},
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const NotificationPage(),
+                ),
+              );
+            },
             icon: Icon(
               Icons.notifications_none_rounded,
               color: Theme.of(context).colorScheme.onSurface,

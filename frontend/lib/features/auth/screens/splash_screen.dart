@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/widgets/main_screen.dart';
 import 'package:frontend/features/auth/repository/auth_storage.dart';
+import 'package:frontend/features/auth/screens/login_screen.dart';
 
 import '../../../core/theme/app_colors.dart';
 
@@ -24,19 +25,22 @@ class _SplashScreenState extends State<SplashScreen> {
 
   Future<void> _checkLoginStatus() async {
     final token = await AuthStorage().getToken();
+
+    await Future.delayed(const Duration(seconds: 1));
+
     if (token != null && token.isNotEmpty) {
       if (!mounted) return;
 
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const MainScreen()),
+        MaterialPageRoute(builder: (context) => const LoginScreen()),
       );
     } else {
       if (!mounted) return;
 
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const MainScreen()),
+        MaterialPageRoute(builder: (context) => const LoginScreen()),
       );
     }
   }
