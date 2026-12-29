@@ -2,44 +2,44 @@
 
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\bookController;
+use App\Http\Controllers\Api\FavoritesController;
 use App\Http\Controllers\Api\ProfileController;
-<<<<<<< HEAD
 use App\Http\Controllers\categoryController;
-use App\Http\Controllers\TelegramWebhookController;
-=======
->>>>>>> parent of 38cebe9 (handling password forgetting problem)
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 
 //signing in & signing up & signing out
-Route::post('/register',[AuthController::class, 'register']);
+Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
-Route::post('/logout', [AuthController::class, 'logout']) -> middleware('auth:sanctum');
+Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth:sanctum');
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
 
 //showing books and searching for borrower 
-Route::get('/books',[bookController::class, 'index']); //sowing books
-Route::get('/books/search',[bookController::class, 'search']); //searching a book
-Route::get('/details/{id}',[bookController::class, 'showDetails'])->whereNumber('id');//showing details for a book 
-Route::get('/categories',[categoryController::class,'index']); //showing categories
+Route::get('/books', [bookController::class, 'index']); //sowing books
+Route::get('/books/search', [bookController::class, 'search']); //searching a book
+Route::get('/details/{id}', [bookController::class, 'showDetails'])->whereNumber('id'); //showing details for a book 
+Route::get('/categories', [categoryController::class, 'index']); //showing categories
 
 
 //showing books and searching and controlling for admin dashboard
 Route::middleware(['auth:sanctum', 'is_admin'])->prefix('admin')->group(function () {
-    Route::get('/books', [bookController::class, 'adminIndex']);//book list for admin
-    Route::get('/books/search', [bookController::class, 'adminSearch']);//search for admin
-    Route::post('/books', [bookController::class, 'store']);//adding book for admin
-    Route::put('/books/{id}', [bookController::class, 'update']);//editting book for admin
-    Route::delete('/books/{id}', [bookController::class, 'destroy']);//deleting book for admin
-    Route::post('/add-category',[categoryController::class,'store']);//adding category
+    Route::get('/books', [bookController::class, 'adminIndex']); //book list for admin
+    Route::get('/books/search', [bookController::class, 'adminSearch']); //search for admin
+    Route::post('/books', [bookController::class, 'store']); //adding book for admin
+    Route::put('/books/{id}', [bookController::class, 'update']); //editting book for admin
+    Route::delete('/books/{id}', [bookController::class, 'destroy']); //deleting book for admin
+    Route::post('/add-category', [categoryController::class, 'store']); //adding category
 });
 
-Route::middleware('auth:sanctum')->group(function(){
-    Route::get('/profileInfo',[ProfileController::class, 'showProfile']);
-    Route::put('/profile',[ProfileController::class, 'updateProfile']);
-});
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/profileInfo', [ProfileController::class, 'showProfile']);
+    Route::put('/profile', [ProfileController::class, 'updateProfile']);
 
+    Route::get('/favorites-list', [FavoritesController::class, 'favoritesList']);
+    Route::post('/add-fav/{book}', [FavoritesController::class, 'add2favorite']);
+    Route::delete('/remove-fav/{book}', [FavoritesController::class, 'removeFromFavorite']);
+});
