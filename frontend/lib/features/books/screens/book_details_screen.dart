@@ -23,7 +23,10 @@ class BookDetailsScreen extends StatelessWidget {
         backgroundColor: AppColors.background,
 
         appBar: AppBar(
-          title: Text(context.tr('book_details.title')),
+          title: Text(
+            context.tr('book_details.title'),
+            style: const TextStyle(color: Colors.black),
+          ),
           backgroundColor: AppColors.background,
           foregroundColor: AppColors.textPrimary,
           elevation: 0,
@@ -149,9 +152,7 @@ class BookDetailsScreen extends StatelessWidget {
                             icon: Icons.payments_outlined,
                           ),
                         ),
-
                         const SizedBox(width: 12),
-
                         Expanded(
                           child: _InfoCard(
                             title: context.tr('book_details.quantity'),
@@ -159,27 +160,28 @@ class BookDetailsScreen extends StatelessWidget {
                             icon: Icons.inventory_2_outlined,
                           ),
                         ),
-                        const SizedBox(height: 30),
+                      ],
+                    ),
 
-                        SizedBox(
-                          width: double.infinity,
-                          height: 50,
-                          child: ElevatedButton.icon(
-                            onPressed: () {
-                              // سأضيف عملية الاستعارة لاحقاً
-                            },
-                            icon: const Icon(Icons.menu_book_rounded),
-                            label: Text(context.tr('book_details.borrow')),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: AppColors.primary,
-                              foregroundColor: Colors.white,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                            ),
+                    const SizedBox(height: 24),
+
+                    SizedBox(
+                      width: double.infinity,
+                      height: 50,
+                      child: ElevatedButton.icon(
+                        onPressed: () {
+                          // سأضيف عملية الاستعارة لاحقاً
+                        },
+                        icon: const Icon(Icons.menu_book_rounded),
+                        label: Text(context.tr('book_details.borrow')),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: AppColors.primary,
+                          foregroundColor: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(12),
                           ),
                         ),
-                      ],
+                      ),
                     ),
                   ],
                 ),

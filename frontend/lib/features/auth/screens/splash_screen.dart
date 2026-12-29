@@ -25,12 +25,15 @@ class _SplashScreenState extends State<SplashScreen> {
 
   Future<void> _checkLoginStatus() async {
     final token = await AuthStorage().getToken();
+
+    await Future.delayed(const Duration(seconds: 1));
+
     if (token != null && token.isNotEmpty) {
       if (!mounted) return;
 
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => const MainScreen()),
+        MaterialPageRoute(builder: (context) => const LoginScreen()),
       );
     } else {
       if (!mounted) return;
