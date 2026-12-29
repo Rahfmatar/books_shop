@@ -9,7 +9,11 @@ class ProfileCubit extends Cubit<ProfileState> {
 
   ProfileCubit(this._profileService) : super(ProfileInitial());
 
-  Future<void> getProfile() async {
+  Future<void> getProfile({bool forceRefresh = false}) async {
+    //اذا البيانات محملة مسبقاً لا ترجع تطلبها من السيرفير
+    if (!forceRefresh && (state is ProfileSuccess || state is ProfileLoading)) {
+      return;
+    }
     emit(ProfileLoading());
     try {
       final user = await _profileService.getProfile();

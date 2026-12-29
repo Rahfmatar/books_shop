@@ -152,8 +152,9 @@ class _WelcomeSection extends StatelessWidget {
                     'home.welcome',
                     namedArgs: {'name': state.user.name},
                   ),
-                  style: const TextStyle(
-                    color: AppColors.textPrimary,
+                  style: TextStyle(
+                    //color: AppColors.textPrimary,
+                    color: Theme.of(context).textTheme.bodyLarge?.color,
                     fontSize: 20,
                     fontWeight: FontWeight.bold,
                   ),
@@ -168,8 +169,11 @@ class _WelcomeSection extends StatelessWidget {
 
           Text(
             context.tr('home.welcome_subtitle'),
-            style: const TextStyle(
-              color: AppColors.textSecondary,
+            style: TextStyle(
+              // color: AppColors.textSecondary,
+              color: Theme.of(context).brightness == Brightness.dark
+                  ? Colors.grey.shade400
+                  : AppColors.textSecondary,
               fontSize: 11,
             ),
           ),
@@ -227,10 +231,13 @@ class _SearchSectionState extends State<_SearchSection> {
                     horizontal: 12,
                     vertical: 10,
                   ),
-                  prefixIcon: const Icon(
+                  prefixIcon: Icon(
                     Icons.search_rounded,
                     size: 20,
-                    color: AppColors.textSecondary,
+                    // color: AppColors.textSecondary,
+                    color: Theme.of(context).brightness == Brightness.dark
+                        ? Colors.grey.shade400
+                        : AppColors.textSecondary,
                   ),
                   prefixIconConstraints: const BoxConstraints(
                     minWidth: 40,
@@ -282,8 +289,9 @@ class _CategoriesSection extends StatelessWidget {
             children: [
               Text(
                 context.tr('home.categories'),
-                style: const TextStyle(
-                  color: AppColors.textPrimary,
+                style: TextStyle(
+                  // color: AppColors.textPrimary,
+                  color: Theme.of(context).textTheme.bodyLarge?.color,
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                 ),
@@ -319,13 +327,14 @@ class _CategoriesSection extends StatelessWidget {
                         ),
                         decoration: BoxDecoration(
                           color: isSelected
-                              ? AppColors.primary
-                              : AppColors.cardBackground,
+                              ? Theme.of(context).primaryColor
+                              : Theme.of(context).cardColor,
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
                             color: isSelected
-                                ? AppColors.primary
-                                : AppColors.border,
+                                ? Theme.of(context).primaryColor
+                                // : Theme.of(context).cardColor,
+                                : Theme.of(context).dividerColor,
                           ),
                         ),
                         alignment: Alignment.center,
@@ -334,7 +343,8 @@ class _CategoriesSection extends StatelessWidget {
                           style: TextStyle(
                             color: isSelected
                                 ? Colors.white
-                                : AppColors.textPrimary,
+                                // : AppColors.textPrimary,
+                                : Theme.of(context).textTheme.bodyLarge?.color,
                             fontSize: 12,
                             fontWeight: isSelected
                                 ? FontWeight.bold
@@ -380,8 +390,9 @@ class _BooksSection extends StatelessWidget {
             children: [
               Text(
                 context.tr('home.books'),
-                style: const TextStyle(
-                  color: AppColors.textPrimary,
+                style: TextStyle(
+                  // color: AppColors.textPrimary,
+                  color: Theme.of(context).textTheme.bodyLarge?.color,
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                 ),
@@ -403,7 +414,9 @@ class _BooksSection extends StatelessWidget {
                   final book = state.books[index];
 
                   return Card(
-                    color: AppColors.cardBackground,
+                    // color: AppColors.cardBackground,
+                    color: Theme.of(context).cardColor,
+                    surfaceTintColor: Colors.transparent,
                     elevation: 2,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
@@ -427,10 +440,14 @@ class _BooksSection extends StatelessWidget {
                               book.title,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
-                                color: AppColors.textPrimary,
+                                // color: AppColors.textPrimary,
+                                color: Theme.of(context)
+                                    .textTheme
+                                    .bodyLarge
+                                    ?.color,
                               ),
                             ),
                             const SizedBox(height: 6),
@@ -438,18 +455,28 @@ class _BooksSection extends StatelessWidget {
                               book.author,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 12,
-                                color: AppColors.textSecondary,
+                                // color: AppColors.textSecondary,
+                                color:
+                                    Theme.of(context).brightness ==
+                                        Brightness.dark
+                                    ? Colors.grey.shade400
+                                    : AppColors.textSecondary,
                               ),
                             ),
                             const Spacer(),
                             Text(
                               '${book.price} ${context.tr('home.currency')}',
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 14,
                                 fontWeight: FontWeight.bold,
-                                color: AppColors.primary,
+                                // color: AppColors.primary,
+                                color:
+                                    Theme.of(context).brightness ==
+                                        Brightness.dark
+                                    ? const Color(0xFFD46237)
+                                    : AppColors.primary,
                               ),
                             ),
                           ],

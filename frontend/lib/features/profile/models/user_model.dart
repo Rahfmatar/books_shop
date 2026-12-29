@@ -41,15 +41,29 @@ class UserModel {
     };
   }
 
+  // factory UserModel.fromMap(Map<String, dynamic> map) {
+  //   return UserModel(
+  //     name: map['name'] as String,
+  //     phone: map['phone'] as String,
+  //     location: map['location'] != null ? map['location'] as String : null,
+  //     paymentInfo: map['payment info'] != null
+  //         ? map['paymentInfo'] as String
+  //         : null,
+  //     createdAt: map['created at'] != null ? map['createdAt'] as String : null,
+  //   );
+  // }
   factory UserModel.fromMap(Map<String, dynamic> map) {
+    final rawPayment =
+        map['payment info'] ?? map['payment_info'] ?? map['paymentInfo'];
+    final rawCreatedAt =
+        map['created at'] ?? map['created_at'] ?? map['createdAt'];
+
     return UserModel(
-      name: map['name'] as String,
-      phone: map['phone'] as String,
-      location: map['location'] != null ? map['location'] as String : null,
-      paymentInfo: map['payment info'] != null
-          ? map['paymentInfo'] as String
-          : null,
-      createdAt: map['created at'] != null ? map['createdAt'] as String : null,
+      name: map['name']?.toString() ?? '',
+      phone: map['phone']?.toString() ?? '',
+      location: map['location']?.toString(),
+      paymentInfo: rawPayment?.toString(),
+      createdAt: rawCreatedAt?.toString(),
     );
   }
 

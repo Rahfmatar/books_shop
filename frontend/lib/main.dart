@@ -47,9 +47,7 @@ void main() async {
                   HomeCubit(booksRepository: context.read<BooksRepository>())
                     ..loadHomeData(),
             ),
-            BlocProvider(
-              create: (_) => ProfileCubit(ProfileService())..getProfile(),
-            ),
+            BlocProvider(create: (_) => ProfileCubit(ProfileService())),
           ],
           child: const LibraryApp(),
         ),

@@ -16,6 +16,16 @@ class Profilepage extends StatefulWidget {
 
 class _ProfilepageState extends State<Profilepage> {
   @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        context.read<ProfileCubit>().getProfile();
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return BlocListener<ProfileCubit, ProfileState>(
       listener: (context, state) {
@@ -36,7 +46,16 @@ class _ProfilepageState extends State<Profilepage> {
               BlocBuilder<ProfileCubit, ProfileState>(
                 builder: (context, state) {
                   // 1. حالة التحميل
-                  if (state is ProfileLoading || state is ProfileInitial) {
+                  // if (state is ProfileLoading || state is ProfileInitial) {
+                  //   return const Padding(
+                  //     padding: EdgeInsets.symmetric(vertical: 40),
+                  //     child: Center(child: CircularProgressIndicator()),
+                  //   );
+                  // }
+                  if (state is ProfileLoading ||
+                      state is ProfileInitial ||
+                      state is ProfileLogoutLoading ||
+                      state is ProfileLogoutSuccess) {
                     return const Padding(
                       padding: EdgeInsets.symmetric(vertical: 40),
                       child: Center(child: CircularProgressIndicator()),
