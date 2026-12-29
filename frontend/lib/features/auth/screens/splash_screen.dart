@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:frontend/core/widgets/main_screen.dart';
 import 'package:frontend/features/auth/repository/auth_storage.dart';
-import 'package:frontend/features/auth/screens/login_screen.dart';
 
 import '../../../core/theme/app_colors.dart';
 
