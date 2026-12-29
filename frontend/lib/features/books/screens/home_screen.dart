@@ -13,7 +13,6 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
@@ -40,15 +39,17 @@ class _HomeHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-      decoration: const BoxDecoration(
-        border: Border(bottom: BorderSide(color: AppColors.border, width: 1)),
+      decoration: BoxDecoration(
+        border: Border(
+          bottom: BorderSide(color: Theme.of(context).dividerColor, width: 1),
+        ),
       ),
       child: Row(
         children: [
           // شعار التطبيق
           CircleAvatar(
             radius: 22,
-            backgroundColor: AppColors.cardBackground,
+            backgroundColor: Theme.of(context).cardColor,
             child: Icon(
               Icons.menu_book_rounded,
               color: AppColors.primary,
@@ -74,7 +75,7 @@ class _HomeHeader extends StatelessWidget {
                 Text(
                   context.tr('home.university'),
                   style: TextStyle(
-                    color: AppColors.textSecondary,
+                    color: Theme.of(context).hintColor,
                     fontSize: 10,
                   ),
                 ),
@@ -85,18 +86,22 @@ class _HomeHeader extends StatelessWidget {
           // زر الإشعارات
           IconButton(
             onPressed: () {},
-            icon: const Icon(
+            icon: Icon(
               Icons.notifications_none_rounded,
-              color: AppColors.textPrimary,
+              color: Theme.of(context).colorScheme.onSurface,
               size: 26,
             ),
           ),
 
           // الصورة الشخصية
-          const CircleAvatar(
+          CircleAvatar(
             radius: 20,
-            backgroundColor: AppColors.cardBackground,
-            child: Icon(Icons.person, color: AppColors.textSecondary, size: 24),
+            backgroundColor: Theme.of(context).cardColor,
+            child: Icon(
+              Icons.person,
+              color: Theme.of(context).hintColor,
+              size: 24,
+            ),
           ),
         ],
       ),

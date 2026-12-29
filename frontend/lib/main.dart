@@ -64,7 +64,6 @@ class LibraryApp extends StatelessWidget {
           return MaterialApp(
             debugShowCheckedModeBanner: false,
             title: 'BORA',
-
             // Localization
             localizationsDelegates: context.localizationDelegates,
             supportedLocales: context.supportedLocales,
@@ -91,9 +90,14 @@ class LibraryApp extends StatelessWidget {
               cardColor: const Color(0xFF332F2C),
 
               appBarTheme: const AppBarTheme(
-                backgroundColor: Color(0xFF2C2826),
-                foregroundColor: Colors.white,
+                backgroundColor: Color(0xFF332F2C),
                 elevation: 0,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.vertical(
+                    bottom: Radius.circular(20),
+                  ),
+                ),
+                foregroundColor: Colors.white,
               ),
 
               bottomNavigationBarTheme: const BottomNavigationBarThemeData(
