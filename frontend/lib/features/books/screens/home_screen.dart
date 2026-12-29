@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -152,17 +154,22 @@ class _SearchSection extends StatefulWidget {
 
 class _SearchSectionState extends State<_SearchSection> {
   final TextEditingController searchController = TextEditingController();
-
+  Timer? searchTimer;
   @override
   void dispose() {
+    searchTimer?.cancel();
     searchController.dispose();
     super.dispose();
   }
 
   void searchBooks() {
-    final query = searchController.text.trim();
+    searchTimer?.cancel();
 
-    context.read<HomeCubit>().search(title: query.isEmpty ? null : query);
+    searchTimer = Timer(const Duration(milliseconds: 500), () {
+      final query = searchController.text.trim();
+
+      context.read<HomeCubit>().search(title: query.isEmpty ? null : query);
+    });
   }
 
   @override
@@ -178,7 +185,7 @@ class _SearchSectionState extends State<_SearchSection> {
               child: TextField(
                 controller: searchController,
                 textInputAction: TextInputAction.search,
-                onSubmitted: (_) => searchBooks(),
+                onChanged: (_) => searchBooks(),
                 decoration: InputDecoration(
                   hintText: context.tr('home.search_hint'),
                   isDense: true,

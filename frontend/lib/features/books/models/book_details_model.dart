@@ -25,4 +25,14 @@ class BookDetailsModel {
       quantity: int.parse(json['quantity'].toString()),
     );
   }
+  Map<String, dynamic> toJson() {
+    return {
+      'title': title,
+      'category': category,
+      'description': description,
+      'author': author,
+      'price': price,
+      'quantity': quantity,
+    };
+  }
 }

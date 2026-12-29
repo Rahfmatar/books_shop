@@ -37,4 +37,16 @@ class BookModel {
           : CategoryModel.fromJson(Map<String, dynamic>.from(json['category'])),
     );
   }
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'title': title,
+      'author': author,
+      'description': description,
+      'price': price,
+      'stock_quantity': stockQuantity,
+      'category_id': categoryId,
+      'category': category?.toJson(),
+    };
+  }
 }
