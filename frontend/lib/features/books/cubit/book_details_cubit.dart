@@ -11,9 +11,7 @@ class BookDetailsCubit extends Cubit<BookDetailsState> {
 
   Future<void> loadBookDetails(int id) async {
     if (isClosed) return;
-    emit(
-      const BookDetailsState(status: BookDetailsStatus.loading),
-    ); //[span_2](start_span)[span_2](end_span)
+    emit(const BookDetailsState(status: BookDetailsStatus.loading));
 
     try {
       final book = await booksRepository.getBookDetails(id);
