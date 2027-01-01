@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:frontend/features/cart_borrowing/widgets/cart_header_button.dart';
+import 'package:frontend/features/cart_borrowing/widgets/add_to_cart_icon_button.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -88,6 +90,8 @@ class _HomeHeader extends StatelessWidget {
             ),
           ),
 
+          //زر السلة
+          const CartHeaderButton(),
           // زر الإشعارات
           IconButton(
             onPressed: () {

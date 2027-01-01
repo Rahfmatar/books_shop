@@ -49,6 +49,7 @@ class AuthCubit extends Cubit<AuthState> {
       );
 
       await authStorage.saveToken(response.data['token']);
+      await _saveUserData(response.data);
       success();
     } on DioException catch (e) {
       debugPrint(
@@ -94,6 +95,7 @@ class AuthCubit extends Cubit<AuthState> {
       );
 
       await authStorage.saveToken(response.data['token']);
+      await _saveUserData(response.data);
       success();
     } on DioException catch (e) {
       debugPrint('Login: ${e.type} ${e.response?.statusCode}');
@@ -121,6 +123,24 @@ class AuthCubit extends Cubit<AuthState> {
     if (status == 401 || status == 422) return 'auth.login_error';
     if (status >= 500) return 'auth.server_error';
     return 'auth.unknown_error';
+  }
+
+  // حفظ رقم المستخدم واسمه بعد نجاح الدخول أو إنشاء الحساب
+  Future<void> _saveUserData(dynamic data) async {
+    if (data is! Map) return;
+
+    final user = data['user'];
+    if (user is Map) {
+      final userId = int.tryParse(user['id']?.toString() ?? '');
+      if (userId != null) {
+        await authStorage.saveUserId(userId);
+      }
+
+      final userName = user['name'];
+      if (userName != null) {
+        await authStorage.saveUserName(userName.toString());
+      }
+    }
   }
 }
 

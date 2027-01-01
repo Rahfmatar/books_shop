@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:frontend/core/widgets/main_screen.dart';
 
 import 'package:frontend/features/auth/cubit/auth_cubit.dart';
 import 'package:frontend/features/auth/repository/auth_storage.dart';
@@ -9,6 +10,8 @@ import 'package:frontend/features/auth/screens/splash_screen.dart';
 
 import 'package:frontend/features/books/cubit/home_cubit.dart';
 import 'package:frontend/features/books/repository/books_repository.dart';
+import 'package:frontend/features/cart_borrowing/cubit/cart_cubit.dart';
+import 'package:frontend/features/cart_borrowing/services/cart_service.dart';
 
 import 'package:frontend/features/profile/cubit/profile_cubit.dart';
 import 'package:frontend/features/profile/services/profile_service.dart';
@@ -27,7 +30,6 @@ void main() async {
       supportedLocales: const [Locale('ar'), Locale('en')],
       path: 'assets/translations',
       fallbackLocale: const Locale('ar'),
-      // startLocale: const Locale('ar'),
       child: MultiRepositoryProvider(
         providers: [
           RepositoryProvider(
@@ -48,6 +50,12 @@ void main() async {
                     ..loadHomeData(),
             ),
             BlocProvider(create: (_) => ProfileCubit(ProfileService())),
+            BlocProvider(
+              create: (_) => CartCubit(
+                cartService: CartService(),
+                authStorage: AuthStorage(),
+              ),
+            ),
           ],
           child: const LibraryApp(),
         ),

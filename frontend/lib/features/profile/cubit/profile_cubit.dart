@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:dio/dio.dart';
 
 import '../services/profile_service.dart';
 import 'profile_state.dart';
@@ -39,8 +40,44 @@ class ProfileCubit extends Cubit<ProfileState> {
   }
 
   Future<void> logout() async {
+    final previousState = state;
     emit(ProfileLogoutLoading());
-    await _profileService.logout();
-    emit(ProfileLogoutSuccess());
+    try {
+      await _profileService.logout();
+      emit(ProfileLogoutSuccess());
+    } on DioException catch (e) {
+      debugPrint(
+        'Logout Error: ${e.type} ${e.response?.statusCode} ${e.response?.data}',
+      );
+      emit(ProfileError(_logoutErrorKey(e)));
+      if (previousState is ProfileSuccess) {
+        emit(previousState);
+      }
+    } catch (e, s) {
+      debugPrint('Logout Error: $e\n$s');
+      emit(ProfileError('profile.logout_error'));
+      if (previousState is ProfileSuccess) {
+        emit(previousState);
+      }
+    }
+  }
+
+  String _logoutErrorKey(DioException e) {
+    switch (e.type) {
+      case DioExceptionType.connectionTimeout:
+      case DioExceptionType.sendTimeout:
+      case DioExceptionType.receiveTimeout:
+        return 'profile.logout_timeout';
+      case DioExceptionType.connectionError:
+        return 'profile.logout_no_internet';
+      default:
+        break;
+    }
+
+    final status = e.response?.statusCode ?? 0;
+
+    if (status == 401) return 'profile.logout_unauthorized';
+    if (status >= 500) return 'profile.logout_server_error';
+    return 'profile.logout_error';
   }
 }

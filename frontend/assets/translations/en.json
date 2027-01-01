@@ -14,20 +14,27 @@
     "orders": "My Orders",
     "profile": "My Profile"
   },
-  "cart": {
-    "title": "Borrowing Cart",
-    "empty": "Your borrowing cart is empty",
-    "empty_subtitle": "Browse the library and add books you want to borrow",
-    "days": "days",
-    "total_books": "Total Books",
-    "return_date": "Return Date",
-    "select_date": "Select return date",
-    "location": "Location / Address",
-    "payment_info": "Payment Information",
-    "submit_request": "Submit Borrowing Request",
-    "borrow_success": "Borrowing request sent successfully!",
-    "remove_item": "Book removed from cart"
-  },
+"cart": {
+  "title": "Borrow Cart",
+  "days": "days",
+  "borrow_duration": "Borrow duration",
+  "total_books": "Total books",
+  "submit_request": "Submit Borrow Request",
+  "borrow_success": "Borrow request submitted successfully",
+  "empty_title": "Your cart is empty",
+  "empty_subtitle": "Browse the books and add the ones you wish to borrow to your cart to prepare your request .",
+  "browse_books": "Browse Books",
+  "stock_limit": "You reached the maximum available stock for this book",
+  "user_not_found": "Please log in again to place an order",
+  "timeout": "Request timed out. Please try again.",
+  "no_internet": "Could not reach the server. Check your connection.",
+  "insufficient_stock": "Insufficient stock for one of the selected books",
+  "validation_error": "Please check your order details and try again",
+  "server_error": "Server error occurred. Please try again later.",
+  "order_error": "Could not submit your order. Please try again.",
+  "added_to_cart": "Book added to cart",
+  "out_of_stock": "This book is currently out of stock"
+},
   "orders": {
     "title": "My Orders",
     "archive": "Archive",
@@ -79,7 +86,12 @@
     "no_payment_info": "No payment info saved yet",
     "logout_confirm": "Are you sure you want to log out?",
     "yes": "Yes",
-    "no": "No"
+    "no": "No",
+    "logout_no_internet": "Could not reach the server. Check your connection.",
+    "logout_timeout": "Request timed out. Please try again.",
+    "logout_unauthorized": "Session expired or invalid token.",
+    "logout_server_error": "Server error during logout. Please try again later.",
+    "logout_error": "Could not log out. Please try again."
   },
   "About": {
     "subtitle": "Book Library",

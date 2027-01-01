@@ -1,72 +1,32 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'dart:convert';
+import 'package:frontend/features/books/models/book_model.dart'; // تأكدي من مسار book_model.dart عندكِ
 
 class CartItemModel {
-  final String id;
-  final String title;
-  final String auther;
-  final int borrowDays;
-  CartItemModel({
-    required this.id,
-    required this.title,
-    required this.auther,
-    required this.borrowDays,
-  });
+  final BookModel book;
+  final int quantity;
+  final int? returnDate;
+
+  const CartItemModel({required this.book, this.quantity = 1, this.returnDate});
+
+  double get subtotal => book.price * quantity;
 
   CartItemModel copyWith({
-    String? id,
-    String? title,
-    String? auther,
-    int? borrowDays,
+    BookModel? book,
+    int? quantity,
+    int? returnDate,
+    bool clearReturnDate = false,
   }) {
     return CartItemModel(
-      id: id ?? this.id,
-      title: title ?? this.title,
-      auther: auther ?? this.auther,
-      borrowDays: borrowDays ?? this.borrowDays,
+      book: book ?? this.book,
+      quantity: quantity ?? this.quantity,
+      returnDate: clearReturnDate ? null : (returnDate ?? this.returnDate),
     );
   }
 
-  Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-      'title': title,
-      'auther': auther,
-      'borrowDays': borrowDays,
+  Map<String, dynamic> toOrderItemJson() {
+    return {
+      'book_id': book.id,
+      'quantity': quantity,
+      if (returnDate != null) 'return_date': returnDate,
     };
-  }
-
-  factory CartItemModel.fromMap(Map<String, dynamic> map) {
-    return CartItemModel(
-      id: map['id'] as String,
-      title: map['title'] as String,
-      auther: map['auther'] as String,
-      borrowDays: map['borrowDays'] as int,
-    );
-  }
-
-  String toJson() => json.encode(toMap());
-
-  factory CartItemModel.fromJson(String source) =>
-      CartItemModel.fromMap(json.decode(source) as Map<String, dynamic>);
-
-  @override
-  String toString() {
-    return 'CartItemModel(id: $id, title: $title, auther: $auther, borrowDays: $borrowDays)';
-  }
-
-  @override
-  bool operator ==(covariant CartItemModel other) {
-    if (identical(this, other)) return true;
-
-    return other.id == id &&
-        other.title == title &&
-        other.auther == auther &&
-        other.borrowDays == borrowDays;
-  }
-
-  @override
-  int get hashCode {
-    return id.hashCode ^ title.hashCode ^ auther.hashCode ^ borrowDays.hashCode;
   }
 }
