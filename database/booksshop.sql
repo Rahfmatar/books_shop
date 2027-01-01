@@ -179,8 +179,8 @@ ALTER TABLE `categories`
 --
 ALTER TABLE `favorites`
   ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `user_id` (`user_id`),
-  ADD UNIQUE KEY `book_id` (`book_id`);
+  ADD UNIQUE KEY `favorites_user_book_unique` (`user_id`,`book_id`),
+  ADD KEY `favorites_book_id_index` (`book_id`);
 
 --
 -- Indexes for table `notifications`

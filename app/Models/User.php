@@ -7,11 +7,14 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
+use App\Models\Book;
+use App\Models\OtpCode;
 
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable;
 
     /**
      * The attributes that are mass assignable.
@@ -20,8 +23,12 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
-        'email',
+        'phone',
         'password',
+        'location',
+        'payment_info',
+        'telegram_chat_id',
+        'is_verified'
     ];
 
     /**
@@ -34,6 +41,7 @@ class User extends Authenticatable
         'remember_token',
     ];
 
+    public $timestamps = false;
     /**
      * Get the attributes that should be cast.
      *
@@ -45,5 +53,14 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function favoriteBooks()
+    {
+        return $this->belongsToMany(Book::class, 'favorites');
+    }
+    
+    public function otpCodes(){
+        return $this->hasMany(OtpCode::class);
     }
 }
