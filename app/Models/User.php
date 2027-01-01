@@ -9,6 +9,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use App\Models\Book;
+use App\Models\OtpCode;
 
 class User extends Authenticatable
 {
@@ -25,7 +26,9 @@ class User extends Authenticatable
         'phone',
         'password',
         'location',
-        'payment_info'
+        'payment_info',
+        'telegram_chat_id',
+        'is_verified'
     ];
 
     /**
@@ -55,5 +58,9 @@ class User extends Authenticatable
     public function favoriteBooks()
     {
         return $this->belongsToMany(Book::class, 'favorites');
+    }
+    
+    public function otpCodes(){
+        return $this->hasMany(OtpCode::class);
     }
 }
