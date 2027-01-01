@@ -14,6 +14,11 @@ import 'package:frontend/features/books/cubit/favorites_cubit.dart';
 import 'package:frontend/features/books/cubit/home_cubit.dart';
 import 'package:frontend/features/books/repository/books_repository.dart';
 import 'package:frontend/features/books/repository/favorites_repository.dart';
+<<<<<<< HEAD
+=======
+import 'package:frontend/features/books/screens/favorites_screen.dart';
+
+>>>>>>> 4377f92 (Save latest local changes)
 import 'package:frontend/features/cart_borrowing/cubit/cart_cubit.dart';
 import 'package:frontend/features/cart_borrowing/services/cart_service.dart';
 import 'package:frontend/features/profile/cubit/profile_cubit.dart';
