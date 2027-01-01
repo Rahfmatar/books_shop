@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:frontend/features/books/widgets/favorite_button.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../cubit/book_details_cubit.dart';
@@ -14,20 +15,23 @@ class BookDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return BlocProvider(
       create: (_) =>
           BookDetailsCubit(booksRepository: context.read<BooksRepository>())
             ..loadBookDetails(bookId),
 
       child: Scaffold(
-        backgroundColor: AppColors.background,
+        backgroundColor: Theme.of(context).cardColor,
 
         appBar: AppBar(
           title: Text(
             context.tr('book_details.title'),
-            style: const TextStyle(color: Colors.black),
+            style: TextStyle(
+              color: isDark ? Colors.white : AppColors.textPrimary,
+            ),
           ),
-          backgroundColor: AppColors.background,
+          //backgroundColor: AppColors.background,
           foregroundColor: AppColors.textPrimary,
           elevation: 0,
         ),
@@ -56,7 +60,7 @@ class BookDetailsScreen extends StatelessWidget {
                       width: double.infinity,
                       height: 240,
                       decoration: BoxDecoration(
-                        color: AppColors.cardBackground,
+                        color: Theme.of(context).cardColor,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(color: AppColors.border),
                       ),
@@ -72,15 +76,25 @@ class BookDetailsScreen extends StatelessWidget {
                     const SizedBox(height: 24),
 
                     // عنوان الكتاب
-                    Text(
-                      book.title,
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.bold,
-                        color: AppColors.textPrimary,
-                      ),
+                    // عنوان الكتاب وزر المفضلة
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            book.title,
+                            style: const TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                              color: AppColors.textPrimary,
+                            ),
+                          ),
+                        ),
+
+                        FavoriteButton(bookId: bookId),
+                      ],
                     ),
 
+                    const SizedBox(height: 10),
                     const SizedBox(height: 10),
 
                     // اسم المؤلف
@@ -212,7 +226,7 @@ class _InfoCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
-        color: AppColors.cardBackground,
+        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: AppColors.border),
       ),
