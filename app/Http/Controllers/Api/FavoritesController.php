@@ -27,7 +27,7 @@ class FavoritesController extends Controller
 
         if ($user->favoriteBooks()->where('book_id', $book->id)->exists()) {
             return response()->json([
-                'message' => 'bbok is already in the favorite list.'
+                'message' => 'book is already in the favorite list.'
             ], 409);
         }
 
