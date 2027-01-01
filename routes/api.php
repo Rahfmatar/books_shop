@@ -4,7 +4,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\bookController;
 use App\Http\Controllers\Api\FavoritesController;
 use App\Http\Controllers\Api\ProfileController;
-use App\Http\Controllers\categoryController;
+use App\Http\Controllers\Api\categoryController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
