@@ -10,6 +10,7 @@ import 'package:frontend/features/auth/screens/splash_screen.dart';
 
 import 'package:frontend/features/books/cubit/home_cubit.dart';
 import 'package:frontend/features/books/repository/books_repository.dart';
+import 'package:frontend/features/books/screens/home_screen.dart';
 import 'package:frontend/features/cart_borrowing/cubit/cart_cubit.dart';
 import 'package:frontend/features/cart_borrowing/services/cart_service.dart';
 
@@ -119,7 +120,7 @@ class LibraryApp extends StatelessWidget {
               ),
             ),
 
-            home: const SplashScreen(),
+            home: const MainScreen(),
           );
         },
       ),

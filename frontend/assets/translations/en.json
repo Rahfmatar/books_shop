@@ -56,7 +56,19 @@
     "borrowed_books": "Borrowed Books",
     "confirm_receipt": "Confirm Receipt",
     "cancel_order": "Cancel Order",
-    "empty_orders": "No orders yet"
+    "empty_orders": "No orders yet",
+    "status_pending": "Pending",
+    "status_cancelled": "Cancelled",
+    "empty": "No orders yet",
+    "retry": "Retry",
+    "not_specified": "Not specified",
+    "days": "days",
+    "user_not_found": "Please log in again to view your orders",
+    "timeout": "Request timed out. Please try again.",
+    "no_internet": "Could not reach the server. Check your connection.",
+    "unauthorized": "Session expired or invalid token.",
+    "server_error": "Server error occurred. Please try again later.",
+    "load_error": "Could not load orders. Please try again."
   },
   "notifications": {
     "title": "Notifications",
